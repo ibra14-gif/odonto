@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mint">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odonto Dental Studio — Gentle, unhurried dentistry</title>
+<meta name="description" content="Odonto Dental Studio, a calm one-page dental studio site: clear prices, gentle visits, online booking.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Cpath d=%27M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z%27 fill=%27%23B8E2F6%27 stroke=%27%2310232E%27 stroke-width=%272.6%27 transform=%27translate(4.5,2) scale(.82)%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS : five themes, one component set ============ */
+:root{
+  --radius:clamp(18px,2vw,30px); --frame:10px; --max:1320px;
+  --ease-hard:cubic-bezier(.65,0,.2,1); --ease-soft:cubic-bezier(.2,.75,.15,1);
+}
+[data-theme="mint"]{--bg:#F1F7FB;--paper:#FFFFFF;--ink:#10232E;--teal:#11587C;--deep:#0B3D57;--on-teal:#EBF6FD;--mint:#B8E2F6;--mint2:#E0F2FB;--sky:#DCDFF8;--butter:#F5E6B6;--blush:#F4DDD3;--coral:#E0806A;--accent:#7FC4E8}
+[data-theme="dark"]{--bg:#121213;--paper:#1E1E20;--ink:#F4F1EB;--teal:#28282B;--deep:#1A1A1C;--on-teal:#F4F1EB;--mint:#F2E4C9;--mint2:#2A2A2D;--sky:#333338;--butter:#F2E4C9;--blush:#3A3230;--coral:#F48D74;--accent:#F2E4C9}
+[data-theme="ocean"]{--bg:#F2F6FA;--paper:#FFFFFF;--ink:#0F1F33;--teal:#163A63;--deep:#0E2C4E;--on-teal:#EAF2FA;--mint:#BCD6F2;--mint2:#E2EDF9;--sky:#D5DFF5;--butter:#F5E6B6;--blush:#F4DDD3;--coral:#E36F5C;--accent:#8FBCE8}
+[data-theme="blossom"]{--bg:#FAF4F3;--paper:#FFFFFF;--ink:#2A1A1F;--teal:#6B2F45;--deep:#4E2133;--on-teal:#FBEEF2;--mint:#F3CBD8;--mint2:#F9E6EC;--sky:#EFDCE8;--butter:#F7E7BE;--blush:#F6DCD2;--coral:#D9607A;--accent:#E79AB2}
+[data-theme="sand"]{--bg:#F6F1EA;--paper:#FFFDF9;--ink:#2A2018;--teal:#5A3D2B;--deep:#3E2A1D;--on-teal:#F7EFE4;--mint:#E8D3B8;--mint2:#F1E6D4;--sky:#EADFCB;--butter:#F5E6B6;--blush:#F0DAC8;--coral:#C8643F;--accent:#D9A86C}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{
+  font-family:"Manrope",system-ui,sans-serif;font-size:16.5px;line-height:1.6;font-weight:400;
+  background:var(--bg);color:var(--ink);overflow-x:hidden;
+  transition:background .6s var(--ease-soft),color .6s var(--ease-soft);
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--mint);color:var(--ink)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 58%,transparent)}
+h1{font-size:clamp(44px,7.2vw,116px);line-height:.96;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(36px,4.6vw,70px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+h3{font-size:clamp(22px,2vw,30px);line-height:1.15;font-weight:750;letter-spacing:-.015em}
+.lead{color:color-mix(in oklab,var(--ink) 68%,transparent);max-width:56ch}
+section{position:relative}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:10px 10px 10px 26px;border-radius:999px;
+  font-weight:700;font-size:16px;transition:transform .35s var(--ease-soft),background .35s,color .35s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn .arr{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .35s var(--ease-soft)}
+.btn:hover .arr{transform:rotate(45deg)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-dark .arr{background:var(--mint);color:var(--deep)}
+.btn-light{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ink) 14%,transparent)}
+.btn-light .arr{background:var(--mint2);color:var(--ink)}
+.btn-white{background:#fff;color:var(--deep)}
+.btn-white .arr{background:var(--deep);color:#fff}
+.btn-plain{padding:16px 30px}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:200;width:min(1240px,calc(100% - 24px));
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 22px;border-radius:999px;
+  background:color-mix(in oklab,var(--paper) 82%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 12px 40px rgba(16,35,46,.12),inset 0 0 0 1px color-mix(in oklab,var(--ink) 7%,transparent);
+  transition:background .6s var(--ease-soft),transform .5s var(--ease-hard),opacity .4s var(--ease-soft);will-change:transform}
+.nav.nav-hidden{transform:translate(-50%,calc(-100% - 26px));opacity:0;pointer-events:none}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo svg{width:28px;height:28px}
+.nav-links{display:flex;gap:6px}
+.nav-links a{padding:9px 15px;border-radius:999px;font-weight:650;font-size:15px;color:color-mix(in oklab,var(--ink) 78%,transparent);transition:background .3s,color .3s}
+.nav-links a:hover{background:var(--mint2);color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:10px;position:relative}
+.theme-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--mint2);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 8%,transparent);transition:transform .3s var(--ease-soft),background .3s}
+.theme-btn:hover{transform:rotate(18deg) scale(1.06)}
+.theme-btn svg{width:21px;height:21px}
+.nav .btn{padding:7px 7px 7px 22px;font-size:15px}
+.nav .btn .arr{width:34px;height:34px}
+.theme-menu{position:absolute;top:calc(100% + 14px);right:64px;width:218px;padding:8px;border-radius:20px;background:var(--paper);
+  box-shadow:0 24px 60px rgba(16,35,46,.2),inset 0 0 0 1px color-mix(in oklab,var(--ink) 8%,transparent);
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:.35s var(--ease-soft)}
+.theme-menu.open{opacity:1;visibility:visible;transform:none}
+.theme-menu p{font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 52%,transparent);padding:8px 12px 6px}
+.theme-opt{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:13px;font-weight:650;font-size:15px;text-align:left;transition:background .25s}
+.theme-opt:hover{background:var(--mint2)}
+.theme-opt .dot{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 2px 6px rgba(0,0,0,.15)}
+.theme-opt .check{margin-left:auto;opacity:0;font-weight:800;color:var(--teal)}
+.theme-opt[aria-checked="true"] .check{opacity:1}
+
+/* ============ HERO ============ */
+.hero{padding:clamp(130px,17vh,190px) 0 0;text-align:center;overflow:hidden}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--paper);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 8%,transparent);color:color-mix(in oklab,var(--ink) 66%,transparent)}
+.hero .eyebrow i{width:8px;height:8px;border-radius:50%;background:#3FA46A;flex:none;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,164,106,.45)}70%{box-shadow:0 0 0 9px rgba(63,164,106,0)}100%{box-shadow:0 0 0 0 rgba(63,164,106,0)}}
+.hero h1{margin:26px auto 0;max-width:12.5ch}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .wi{display:inline-block;will-change:transform}
+.hero .sub{margin:26px auto 0;font-size:clamp(17px,1.6vw,20px);color:color-mix(in oklab,var(--ink) 68%,transparent);max-width:52ch}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.hero-meta{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,64px);flex-wrap:wrap;margin-top:40px}
+.rating{display:flex;align-items:center;gap:13px;text-align:left}
+.avatars{display:flex}
+.avatars img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2.5px solid var(--bg);margin-left:-11px}
+.avatars img:first-child{margin-left:0}
+.rating b{font-size:19px;font-weight:800}
+.stars{color:#E8A33D;letter-spacing:2px;font-size:15px;line-height:1}
+.rating small{display:block;color:color-mix(in oklab,var(--ink) 58%,transparent);font-size:13.5px;font-weight:600}
+.slot-pill{display:flex;align-items:center;gap:14px;padding:10px 20px 10px 12px;border-radius:999px;background:var(--paper);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 8%,transparent);text-align:left}
+.slot-pill .ic{width:38px;height:38px;border-radius:50%;background:var(--mint2);display:grid;place-items:center}
+.slot-pill small{display:block;font-size:10.5px;font-weight:750;letter-spacing:.13em;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.slot-pill b{font-size:16px;font-weight:750}
+.hero-photos{display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;align-items:flex-end;margin-top:clamp(44px,6vw,72px);padding:0 10px}
+.hph{position:relative;border-radius:24px;overflow:hidden;flex:none;box-shadow:0 24px 50px rgba(16,35,46,.16)}
+.hph img{width:100%;height:100%;object-fit:cover}
+.hph.edge{width:clamp(150px,19vw,270px);height:clamp(200px,26vw,350px);opacity:.96}
+.hph.edge.l{transform:rotate(-3deg) translateY(14px)}
+.hph.edge.r{transform:rotate(3deg) translateY(14px)}
+.hph.mid{width:clamp(210px,27vw,380px);height:clamp(290px,36vw,480px)}
+.hph .tag{position:absolute;left:14px;bottom:14px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(6px);font-size:13.5px;font-weight:700;color:#10232E;box-shadow:0 6px 18px rgba(16,35,46,.16)}
+
+/* ============ INTRO ============ */
+.intro{padding:clamp(56px,8vw,110px) var(--frame) 0}
+.intro-panel{position:relative;max-width:calc(var(--max) + 120px);margin:0 auto;border-radius:calc(var(--radius) + 8px);overflow:hidden;min-height:clamp(440px,62vh,620px);display:flex;align-items:flex-end}
+.intro-panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in oklab,var(--deep) 88%,transparent) 8%,color-mix(in oklab,var(--teal) 55%,transparent) 55%,transparent 88%)}
+.intro-copy{position:relative;z-index:2;color:#fff;padding:clamp(30px,5vw,64px);max-width:720px}
+.intro-copy .eyebrow{color:rgba(255,255,255,.75)}
+.intro-copy h2{margin:16px 0 18px;color:#fff}
+.intro-copy p{color:rgba(255,255,255,.86);max-width:48ch}
+.intro-copy .u-link{display:inline-block;margin-top:24px;font-weight:700;color:#fff;border-bottom:2px solid var(--mint);padding-bottom:3px;transition:opacity .3s}
+.intro-copy .u-link:hover{opacity:.75}
+.intro-arrow{position:absolute;z-index:2;right:26px;bottom:26px;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--deep);
+  display:grid;place-items:center;transition:transform .4s var(--ease-soft)}
+.intro-arrow:hover{transform:rotate(45deg) scale(1.07)}
+
+/* ============ MARQUEE ============ */
+.marquee{padding:clamp(34px,4.5vw,54px) 0 6px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;align-items:center;gap:44px;width:max-content;animation:marq 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marquee-track span{font-size:17px;font-weight:700;white-space:nowrap;color:color-mix(in oklab,var(--ink) 76%,transparent)}
+.marquee-track svg{width:18px;height:18px;flex:none;color:#E8873D}
+
+/* ============ BIG PARAGRAPH ============ */
+.bigpara{padding:clamp(60px,9vw,130px) 0 clamp(40px,6vw,80px)}
+.bigpara p{font-size:clamp(28px,3.9vw,54px);line-height:1.28;font-weight:700;letter-spacing:-.02em;max-width:22em}
+.bigpara .pw{opacity:.16}
+.bigpara .pill-img{display:inline-block;width:2.5em;height:.92em;border-radius:999px;object-fit:cover;vertical-align:-.14em;margin:0 .08em;box-shadow:0 10px 26px rgba(16,35,46,.18)}
+.founder{display:flex;align-items:center;gap:14px;justify-content:flex-end;margin-top:36px}
+.founder img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.founder b{display:block;font-size:16px}
+.founder small{color:color-mix(in oklab,var(--ink) 58%,transparent);font-weight:600;font-size:13.5px}
+
+/* ============ SECTION HEADS ============ */
+.sec-head{max-width:820px}
+.sec-head h2{margin:16px 0 18px}
+.sec-head.center{margin:0 auto;text-align:center}
+.sec-head.center .lead{margin:0 auto}
+
+/* ============ PASTE BAND (full-width ribbon into treatments) ============ */
+.paste-band{position:relative;z-index:6;overflow-x:clip;overflow-y:visible;pointer-events:none;
+  margin:clamp(10px,2vw,28px) 0 clamp(-96px,-6.5vw,-44px)}
+.paste-band svg{display:block;width:max(100%,980px);max-width:none;margin-left:50%;transform:translateX(-50%);height:auto;overflow:visible}
+.paste-band .paste-line{fill:none;stroke-linecap:round}
+.paste-tube{filter:drop-shadow(0 14px 20px rgba(16,35,46,.22))}
+
+/* ============ TREATMENTS ============ */
+.treatments{padding:10px var(--frame) 0}
+.treat-box{position:relative;max-width:calc(var(--max) + 120px);margin:0 auto;background:var(--deep);color:var(--on-teal);
+  border-radius:calc(var(--radius) + 8px);padding:clamp(64px,8.5vh,78px) 0 clamp(16px,2.4vh,24px);overflow:hidden;transition:background .6s var(--ease-soft);
+  display:flex;flex-direction:column;height:calc(100svh - 28px)}
+.treat-box .sec-head{padding:0 clamp(24px,5vw,72px);position:relative;z-index:4;flex:none;max-width:1180px}
+.treat-box .sec-head h2{font-size:clamp(34px,3.9vw,58px);margin:10px 0 10px}
+.treat-box .eyebrow{color:color-mix(in oklab,var(--on-teal) 62%,transparent)}
+.treat-box .lead{color:color-mix(in oklab,var(--on-teal) 76%,transparent);max-width:64ch}
+.treat-viewport{overflow:hidden;margin-top:clamp(12px,2vh,22px);flex:1 1 auto;min-height:0}
+.treat-track{display:flex;gap:clamp(16px,2vw,26px);padding:14px clamp(24px,5vw,72px) 18px;width:max-content;height:100%;will-change:transform}
+.tcard{width:clamp(300px,30vw,392px);flex:none;height:100%;display:flex;flex-direction:column;border-radius:26px;padding:16px 16px 20px;color:#10232E;
+  box-shadow:0 26px 50px rgba(0,0,0,.22);transition:transform .45s var(--ease-soft)}
+.tcard:nth-child(odd){transform:rotate(-1.1deg)}
+.tcard:nth-child(even){transform:rotate(1.1deg) translateY(6px)}
+.tcard:hover{transform:rotate(0) translateY(-8px)}
+.tcard .ph{border-radius:18px;overflow:hidden;flex:1 1 auto;min-height:150px}
+.tcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-soft)}
+.tcard:hover .ph img{transform:scale(1.06)}
+.tear{position:relative;border-top:2px dashed rgba(16,35,46,.28);margin:16px -16px 0;flex:none}
+.tear::before,.tear::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--deep)}
+.tear::before{left:-13px}.tear::after{right:-13px}
+.tcard .meta{display:flex;align-items:center;gap:12px;margin-top:16px;padding:0 8px;flex:none}
+.tcard .num{font-size:14px;font-weight:800;letter-spacing:.08em;opacity:.55}
+.tcard .dur{margin-left:auto;font-size:12.5px;font-weight:750;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.65)}
+.tcard h3{margin:9px 0 7px;padding:0 8px;flex:none}
+.tcard p{padding:0 8px;color:rgba(16,35,46,.72);font-size:15.5px;line-height:1.5;flex:none}
+.tcard .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:14px 8px 0;flex:none}
+.tcard .price{font-weight:800;font-size:18px}
+.tcard .price small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.55}
+.tcard .go{width:44px;height:44px;border-radius:50%;background:#10232E;color:#fff;display:grid;place-items:center;transition:transform .35s var(--ease-soft)}
+.tcard .go:hover{transform:rotate(45deg)}
+.tcard.cta-card{display:flex;flex-direction:column;justify-content:center;background:color-mix(in oklab,var(--on-teal) 10%,transparent);
+  color:var(--on-teal);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--on-teal) 26%,transparent);text-align:left;padding:34px 30px}
+.tcard.cta-card p{color:color-mix(in oklab,var(--on-teal) 76%,transparent);padding:0}
+.tcard.cta-card .btn{margin-top:26px;align-self:flex-start}
+.treat-progress{display:flex;align-items:center;gap:18px;padding:10px clamp(24px,5vw,72px) 0;font-weight:800;font-size:14px;letter-spacing:.1em;flex:none}
+.treat-progress .bar{flex:1;height:3px;border-radius:99px;background:color-mix(in oklab,var(--on-teal) 22%,transparent);overflow:hidden}
+.treat-progress .bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:99px}
+
+/* ============ WHITENING ============ */
+.whitening{padding:clamp(80px,10vw,140px) 0 clamp(30px,4vw,50px)}
+.two-col{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,90px);align-items:center}
+.whitening h2{margin:16px 0 18px}
+.sim-note{margin-top:22px;font-size:13.5px;font-weight:600;color:color-mix(in oklab,var(--ink) 55%,transparent);display:flex;gap:9px;align-items:flex-start;max-width:44ch}
+.sim-note svg{flex:none;margin-top:2px}
+.ba{position:relative;border-radius:calc(var(--radius) + 4px);overflow:hidden;aspect-ratio:5/4;box-shadow:0 30px 64px rgba(16,35,46,.18);--pos:47%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .before{filter:sepia(.5) saturate(1.35) hue-rotate(-9deg) brightness(.93)}
+.ba .after{clip-path:inset(0 0 0 var(--pos))}
+.ba .divider{position:absolute;top:0;bottom:0;left:var(--pos);width:2.5px;background:#fff;transform:translateX(-50%);box-shadow:0 0 14px rgba(0,0,0,.3);pointer-events:none}
+.ba .handle{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;
+  background:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(16,35,46,.3);pointer-events:none;color:#10232E}
+.ba .lbl{position:absolute;top:16px;padding:6px 14px;border-radius:999px;background:rgba(16,35,46,.55);color:#fff;
+  font-size:11.5px;font-weight:800;letter-spacing:.14em;backdrop-filter:blur(4px);pointer-events:none}
+.ba .lbl.b{left:16px}.ba .lbl.a{right:16px}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.shades{margin-top:20px}
+.shades .row{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+.shades .sw{height:34px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(16,35,46,.1)}
+.shades .marks{position:relative;height:26px;margin-top:8px;font-size:12.5px;font-weight:750;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+.shades .marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.shades .marks span::before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:7px;background:currentColor;transform:translateX(-50%)}
+
+/* ============ MASCOT RIBBON ============ */
+.mascot-band{position:relative;height:clamp(160px,17vw,230px);overflow:hidden;pointer-events:none}
+.mascot-band .ribbon-svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(1100px,105vw);height:100%}
+.mascot-band .paste-line{fill:none;stroke-linecap:round}
+.walker{position:absolute;left:76%;top:52%;width:clamp(74px,8.5vw,116px);will-change:transform,left,top;transform:translate(-50%,-91%)}
+.walker .bob{animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-9px) rotate(2.5deg)}}
+.walker .leg-l,.walker .leg-r{transform-box:fill-box;transform-origin:50% 0}
+.walker .leg-l{animation:step .8s ease-in-out infinite alternate}
+.walker .leg-r{animation:step .8s ease-in-out infinite alternate-reverse}
+@keyframes step{from{transform:rotate(13deg)}to{transform:rotate(-13deg)}}
+
+/* ============ WHO WE TREAT ============ */
+.who{padding:clamp(50px,7vw,100px) 0}
+.acc{display:flex;gap:12px;margin-top:clamp(36px,5vw,58px);height:clamp(430px,56vh,560px)}
+.acc-item{position:relative;flex:.0001 0 clamp(64px,7.5vw,104px);min-width:0;border-radius:26px;overflow:hidden;cursor:pointer;
+  transition:flex-grow .65s cubic-bezier(.16,.84,.3,1);text-align:left;padding:0;background:#0B2A3A}
+.acc-item:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+/* blurred copy of the same photo fills whatever the fixed-size photo does not cover */
+.acc-item::before{content:"";position:absolute;inset:-28px;background-image:var(--ph);background-size:cover;background-position:center 30%;
+  filter:saturate(.25) brightness(.6) blur(24px);transition:filter .55s var(--ease-soft)}
+.acc-item.active::before{filter:saturate(1.05) brightness(.78) blur(24px)}
+/* photo box is a fixed width, so widening the column reveals more of the photo instead of zooming it.
+   Narrow columns are desaturated and darkened, not pure greyscale; colour returns as the column widens. */
+.acc-item img{position:absolute;top:0;bottom:0;left:50%;z-index:1;width:620px;max-width:none;height:100%;object-fit:cover;object-position:center 26%;
+  transform:translateX(-50%);filter:saturate(.22) brightness(.74);transition:filter .55s var(--ease-soft);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.acc-item.active{flex-grow:100;cursor:default}
+/* large grow values keep the total width constant even when a hover interrupts a transition midway */
+.acc-item:nth-child(5) img{width:780px}
+.acc-item.active img{filter:none}
+/* dark teal gradient at the foot of the photo so white text stays readable on any photo or theme */
+.acc-item::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.65;transition:opacity .5s var(--ease-soft);
+  background:linear-gradient(to top,rgba(6,38,52,.84) 0%,rgba(6,38,52,.45) 36%,rgba(6,38,52,0) 64%)}
+.acc-item.active::after{opacity:1}
+/* age pill, bright solid with dark text at the top left of the photo, first to appear */
+.acc-item .age{position:absolute;z-index:3;top:16px;left:16px;padding:7px 14px;border-radius:999px;background:#F4FAFD;color:#10232E;
+  font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  opacity:0;transform:translateY(-8px);transition:opacity .2s var(--ease-soft),transform .25s var(--ease-soft);pointer-events:none}
+.acc-item.active .age{opacity:1;transform:none;transition:opacity .35s var(--ease-soft),transform .4s var(--ease-soft)}
+/* vertical white label at the bottom right of a narrow column, reading bottom to top */
+.acc-item .vtitle{position:absolute;z-index:3;right:16px;bottom:22px;transform:rotate(180deg);writing-mode:vertical-rl;
+  color:#fff;font-weight:800;font-size:19px;letter-spacing:.02em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.45);
+  transition:opacity .3s var(--ease-soft) .2s,transform .45s var(--ease-soft) .2s}
+.acc-item.active .vtitle{opacity:0;transform:translateY(14px) rotate(180deg);
+  transition:opacity .18s var(--ease-soft),transform .3s var(--ease-soft)}
+/* no box: white title, description and service pills straight on the photo, fading in in sequence */
+.acc-card{position:absolute;z-index:3;left:30px;bottom:28px;width:min(470px,88vw);color:#fff;
+  text-shadow:0 1px 14px rgba(5,22,32,.45);pointer-events:none}
+.acc-card h3,.acc-card p,.acc-card ul{opacity:0;transform:translateY(14px);
+  transition:opacity .2s var(--ease-soft),transform .25s var(--ease-soft)}
+.acc-item.active .acc-card h3{opacity:1;transform:none;transition:opacity .4s var(--ease-soft) .1s,transform .45s var(--ease-soft) .1s}
+.acc-item.active .acc-card p{opacity:1;transform:none;transition:opacity .4s var(--ease-soft) .2s,transform .45s var(--ease-soft) .2s}
+.acc-item.active .acc-card ul{opacity:1;transform:none;transition:opacity .4s var(--ease-soft) .3s,transform .45s var(--ease-soft) .3s}
+.acc-card h3{margin:0 0 8px;font-size:clamp(32px,3.2vw,44px);color:#fff}
+.acc-card p{color:rgba(255,255,255,.92);font-size:16px;max-width:44ch}
+.acc-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acc-card li{font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;color:#fff;
+  background:rgba(8,32,46,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38);backdrop-filter:blur(6px)}
+
+/* ============ FIRST VISIT ============ */
+.first{padding:clamp(60px,8vw,120px) 0}
+.first-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);margin-top:clamp(36px,5vw,56px);align-items:start}
+.first-media{position:sticky;top:clamp(14px,calc((100svh - 660px)/2),110px);max-height:calc(100svh - 28px);border-radius:calc(var(--radius) + 4px);overflow:hidden;aspect-ratio:4/4.6;box-shadow:0 30px 64px rgba(16,35,46,.16)}
+.first-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:0;transition:opacity .8s var(--ease-soft),transform 1.4s var(--ease-soft);transform:scale(1.06)}
+.first-media img.on{opacity:1;transform:scale(1)}
+.ruler{position:absolute;top:0;right:0;bottom:0;width:52px;background:linear-gradient(90deg,transparent,rgba(11,61,87,.42));
+  display:flex;flex-direction:column;justify-content:space-between;padding:18px 0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-align:center}
+.ruler .fill{position:absolute;right:0;top:0;width:5px;height:0;background:var(--mint);border-radius:0 0 4px 4px}
+.ruler span{position:relative;z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.steps{display:flex;flex-direction:column}
+.step{padding:clamp(26px,3.4vw,44px) 6px;border-top:1.5px solid color-mix(in oklab,var(--ink) 11%,transparent);opacity:.42;transition:opacity .5s var(--ease-soft)}
+.step:last-child{border-bottom:1.5px solid color-mix(in oklab,var(--ink) 11%,transparent)}
+.step.on{opacity:1}
+.step .when{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 14px;border-radius:999px;background:var(--mint2);color:var(--teal);margin-bottom:14px}
+.step h3{font-size:clamp(26px,2.6vw,38px);margin-bottom:10px}
+.step p{color:color-mix(in oklab,var(--ink) 70%,transparent);max-width:48ch}
+.step ul{list-style:none;margin-top:16px;display:grid;gap:9px}
+.step li{display:flex;gap:11px;align-items:center;font-weight:650;font-size:15.5px}
+.step li svg{flex:none;color:#3FA46A}
+
+/* ============ RESULTS ============ */
+.results{--res-bg:color-mix(in oklab,var(--mint2) 42%,var(--bg));padding:clamp(50px,7vw,100px) 0;background:var(--res-bg)}
+.res-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.res-head .lead{justify-self:end;max-width:42ch;font-size:17px}
+.res-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 58%,transparent)}
+.res-eyebrow svg{width:15px;height:15px;color:#E8873A;flex:none}
+.res-head h2{margin-top:16px}
+.res-head h2 .serif{font-size:.8em;color:var(--teal)}
+[data-theme="dark"] .res-head h2 .serif{color:var(--mint)}
+.res-grid{display:grid;gap:18px;margin-top:clamp(36px,5vw,56px);
+  grid-template-columns:1.08fr 1fr 1fr;grid-template-rows:1fr auto;
+  grid-template-areas:"rating ontime smiles" "rating wait wait"}
+.res-card{position:relative;border-radius:26px;padding:28px;background:var(--paper);cursor:default;
+  box-shadow:0 10px 30px rgba(16,35,46,.05),inset 0 0 0 1px color-mix(in oklab,var(--ink) 6%,transparent);
+  display:flex;flex-direction:column}
+.res-card .big{font-weight:800;letter-spacing:-.035em;line-height:1}
+.res-card .cap{font-weight:600;color:color-mix(in oklab,var(--ink) 64%,transparent);font-size:14.5px;line-height:1.55}
+.res-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  padding:7px 13px;border-radius:999px;white-space:nowrap}
+/* left: tall teal ticket card */
+.res-rating{grid-area:rating;background:var(--deep);color:var(--on-teal)}
+.res-rating .top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.res-stars{display:flex;gap:3px;color:#F5C542}
+.res-stars svg{width:19px;height:19px}
+.res-rating .res-pill{border:1.5px dashed color-mix(in oklab,var(--on-teal) 55%,transparent);color:var(--on-teal)}
+.res-rating .big{font-size:clamp(84px,7.5vw,118px);color:#F4FAFE;margin-top:clamp(26px,3.4vw,48px)}
+.res-rating .cap{color:color-mix(in oklab,var(--on-teal) 76%,transparent);margin-top:12px}
+.tear-line{position:relative;margin:auto -28px 0;padding-top:26px;border-top:2px dashed color-mix(in oklab,var(--on-teal) 34%,transparent)}
+.tear-line::before,.tear-line::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--res-bg)}
+.tear-line::before{left:-13px}
+.tear-line::after{right:-13px}
+.res-quote{padding:0 28px}
+.res-quote p{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(21px,1.9vw,26px);line-height:1.35;color:#fff}
+.res-quote small{display:block;margin-top:14px;font-size:13px;font-weight:650;color:color-mix(in oklab,var(--on-teal) 72%,transparent)}
+/* right top: on-time donut */
+.res-ontime{grid-area:ontime;align-items:flex-start}
+.res-ontime .res-pill{background:var(--mint);color:var(--deep)}
+.res-ontime h3{font-size:19px;margin-top:16px}
+.donut{position:relative;width:168px;height:168px;margin:20px auto 6px}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke:var(--teal);stroke-width:17;stroke-dasharray:9.6 4.55}
+[data-theme="dark"] .donut circle{stroke:var(--mint)}
+.donut b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:800;letter-spacing:-.03em}
+.res-ontime .dash{width:100%;border-top:2px dashed color-mix(in oklab,var(--ink) 18%,transparent);margin:20px 0 16px}
+/* right top: smiles */
+.res-smiles{grid-area:smiles;background:var(--mint2)}
+.res-smiles .slot{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:56px;height:9px;border-radius:999px;background:var(--paper);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 8%,transparent)}
+.res-smiles .big{font-size:clamp(52px,4.6vw,72px);margin-top:44px}
+.res-smiles .cap{margin-top:12px}
+.res-teeth{display:flex;gap:10px;margin-top:auto;padding-top:26px}
+.res-teeth svg{width:46px;height:46px}
+/* right bottom: wait chart */
+.res-wait{grid-area:wait;background:var(--butter);color:#10232E;flex-direction:row;gap:0;padding:28px 0}
+.res-wait .wait-copy{padding:0 28px;display:flex;flex-direction:column;align-items:flex-start;flex:0 0 38%}
+.res-wait .res-pill{background:var(--deep);color:var(--on-teal)}
+.res-wait .big{font-size:clamp(56px,4.8vw,76px);margin-top:22px}
+.res-wait .cap{color:rgba(16,35,46,.66);margin-top:10px}
+.wait-divider{position:relative;align-self:stretch;border-left:2px dashed rgba(16,35,46,.28)}
+.wait-divider::before,.wait-divider::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--res-bg)}
+.wait-divider::before{top:-41px}
+.wait-divider::after{bottom:-41px}
+.wait-chart{flex:1;padding:6px 28px 0;display:flex;flex-direction:column;justify-content:flex-end}
+.bars{display:flex;align-items:flex-end;gap:7px;height:148px}
+.bars i{flex:1;border-radius:7px 7px 3px 3px;
+  background:repeating-linear-gradient(-45deg,rgba(122,130,110,.95) 0 3px,rgba(122,130,110,.28) 3px 8px)}
+.bars i:last-child{background:var(--deep)}
+.bars-labels{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;font-weight:750;color:rgba(16,35,46,.6)}
+
+/* ============ DENTISTS ============ */
+.dentists{padding:clamp(60px,8vw,120px) 0;overflow:hidden}
+.dentists h2 .serif{font-size:.86em;color:#69B7E3}
+.dentists .lead{max-width:54ch}
+.floss-stage{position:relative;margin-top:clamp(34px,4.5vw,58px);padding-top:122px}
+.floss-ribbon{position:absolute;z-index:3;left:50%;top:-34px;width:max(100vw,1120px);max-width:none;height:auto;
+  transform:translateX(-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(16,35,46,.13))}
+.floss-ribbon path{fill:none;stroke-linecap:round}
+.floss-ribbon .edge{stroke:#10232E;stroke-width:33}
+.floss-ribbon .base{stroke:#fff;stroke-width:27}
+.floss-ribbon .line-coral{stroke:#E8873D;stroke-width:5;transform:translateY(-6px)}
+.floss-ribbon .line-blue{stroke:#7FC4E8;stroke-width:5;transform:translateY(7px)}
+.floss-box{position:absolute;z-index:4;right:2px;top:-20px;width:96px;height:118px;border-radius:16px;will-change:left,top,transform;
+  background:linear-gradient(160deg,#125B7E,#0B3D57);color:#fff;transform:rotate(3deg);
+  box-shadow:0 20px 38px rgba(16,35,46,.24),inset 0 0 0 1px rgba(255,255,255,.16);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:50px 8px 12px}
+.floss-box::before{content:"";position:absolute;left:7px;right:7px;top:7px;height:25px;border-radius:10px 10px 7px 7px;
+  background:linear-gradient(180deg,#fff,#DCEAF2);box-shadow:inset 0 -3px 0 rgba(16,35,46,.1)}
+.floss-box::after{content:"";position:absolute;left:12px;right:12px;top:39px;height:4px;border-radius:99px;background:#E8873D}
+.floss-box svg{flex:none}
+.floss-box small{font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:lowercase;color:rgba(255,255,255,.88)}
+.badges{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,30px)}
+.badge-unit{position:relative;cursor:default}
+.badge-swing{position:relative;z-index:1;transform:rotate(var(--tilt));transform-origin:50% -12px;will-change:transform}
+.badge-unit .strap{position:absolute;z-index:0;left:50%;top:-74px;width:16px;height:76px;transform:translateX(-50%);
+  border-radius:5px;background:repeating-linear-gradient(180deg,var(--head) 0 11px,rgba(255,255,255,.88) 11px 15px,var(--head) 15px 26px);
+  box-shadow:inset 0 0 0 1px rgba(16,35,46,.14),0 4px 10px rgba(16,35,46,.12)}
+.badge-unit .clip{position:absolute;z-index:5;left:50%;top:-12px;transform:translateX(-50%);width:40px;height:24px;border-radius:7px;
+  background:linear-gradient(180deg,#F2F6F8,#B9CBD6 58%,#8FA9B8);
+  box-shadow:0 4px 10px rgba(16,35,46,.28),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(16,35,46,.16)}
+.badge-unit .clip::after{content:"";position:absolute;left:50%;top:7px;width:16px;height:9px;transform:translateX(-50%);
+  border-radius:99px;background:#314B5A;box-shadow:inset 0 2px 3px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.75)}
+.badge{position:relative;background:var(--paper);border-radius:24px;overflow:hidden;padding-bottom:22px;cursor:default;
+  box-shadow:0 26px 54px rgba(16,35,46,.14),inset 0 0 0 1px color-mix(in oklab,var(--ink) 7%,transparent)}
+.badge .head{padding:24px 18px 17px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.075) 0 2px,transparent 2px 7px),var(--head)}
+.badge .brand{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.badge .brand svg{width:19px;height:19px;flex:none}
+.badge .role{flex:none;background:#fff;color:#10232E;border-radius:999px;padding:6px 10px;
+  font-size:9.5px;font-weight:800;letter-spacing:.11em;line-height:1;white-space:nowrap}
+.badge .photo{position:relative;margin:16px 16px 0;border-radius:18px;overflow:visible;height:272px}
+.badge .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:inherit}
+.badge .photo.round-top{border-radius:72px 72px 18px 18px}
+.badge .photo.arch{border-radius:999px 999px 18px 18px}
+.badge .photo.plain{background:#EEF3F5}
+.holo{position:absolute;z-index:2;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#10232E;
+  background:linear-gradient(135deg,#A8D8F0,#F6D8E8 38%,#F5E6B6 68%,#BFE8D2);
+  box-shadow:0 6px 16px rgba(16,35,46,.28),inset 0 0 0 2px rgba(255,255,255,.8)}
+.badge .who-b{padding:18px 22px 0}
+.badge h3{font-size:21px}
+.badge .spec{color:color-mix(in oklab,var(--ink) 62%,transparent);font-weight:600;font-size:14.5px;margin-top:3px}
+.langs{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.langs span{font-size:12px;font-weight:750;padding:5px 12px;border-radius:999px;background:var(--lang);color:#10232E}
+.badge .idrow{display:flex;align-items:center;justify-content:space-between;margin:18px 22px 0;padding-top:16px;
+  border-top:1.5px dashed color-mix(in oklab,var(--ink) 16%,transparent)}
+.badge .idrow code{font-family:inherit;font-weight:800;font-size:13.5px;letter-spacing:.08em;color:color-mix(in oklab,var(--ink) 66%,transparent)}
+.badge .idrow code span{font-size:10px;letter-spacing:.14em;opacity:.72;margin-right:5px}
+.qr{width:40px;height:40px;border-radius:8px;background:
+  conic-gradient(from 90deg at 22% 22%,var(--ink) 90deg,transparent 0) 0 0/14px 14px,
+  conic-gradient(from 90deg at 78% 22%,var(--ink) 90deg,transparent 0) 100% 0/14px 14px,
+  conic-gradient(from 90deg at 22% 78%,var(--ink) 90deg,transparent 0) 0 100%/14px 14px,
+  repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 50% 50%/9px 9px;background-color:#fff;opacity:.85}
+
+/* ============ REVIEWS ============ */
+.reviews{padding:clamp(60px,8vw,120px) 0;overflow:hidden}
+.rev-grid{display:grid;grid-template-columns:.85fr 1.4fr;gap:clamp(36px,6vw,90px)}
+.rev-left{position:sticky;top:130px;align-self:start}
+.rev-left .score{font-size:clamp(84px,9vw,140px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-top:22px}
+.rev-left .stars{font-size:24px;margin:12px 0 8px}
+.rev-left .btn{margin-top:30px}
+.rev-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rev-col{display:flex;flex-direction:column;gap:16px;will-change:transform}
+.rev-card{position:relative;border-radius:24px;padding:28px;background:var(--paper);overflow:hidden;
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 7%,transparent)}
+.rev-card.dark{background:var(--deep);color:var(--on-teal)}
+.rev-card::after{content:"";position:absolute;top:-70px;right:-70px;width:180px;height:180px;border-radius:50%;
+  background:repeating-radial-gradient(circle,color-mix(in oklab,var(--teal) 26%,transparent) 0 2px,transparent 2px 17px);pointer-events:none}
+.rev-card.dark::after{background:repeating-radial-gradient(circle,rgba(255,255,255,.22) 0 2px,transparent 2px 17px)}
+.rev-card .stars{color:var(--coral);font-size:16px}
+.rev-card p{margin:16px 0 22px;font-size:16.5px;line-height:1.55;position:relative;z-index:1}
+.rev-who{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.rev-who .ini{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#10232E;flex:none}
+.rev-who b{display:block;font-size:15px}
+.rev-who small{color:color-mix(in oklab,var(--ink) 58%,transparent);font-weight:600;font-size:13px}
+.rev-card.dark .rev-who small{color:color-mix(in oklab,var(--on-teal) 68%,transparent)}
+
+/* ============ MEMBERSHIP ============ */
+.membership{padding:clamp(60px,8vw,120px) 0}
+.membership-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:end}
+.membership-head h2{margin:16px 0 18px}
+.membership-head h2 .serif{font-size:.82em}
+.membership-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:4px}
+.toggle{position:relative;display:inline-flex;align-items:center;padding:5px;border-radius:999px;background:var(--paper);
+  box-shadow:0 12px 32px rgba(16,35,46,.1),inset 0 0 0 1px color-mix(in oklab,var(--ink) 9%,transparent)}
+.toggle-thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/2);border-radius:999px;
+  background:var(--deep);transition:transform .45s var(--ease-hard)}
+.toggle.yearly .toggle-thumb{transform:translateX(100%)}
+.toggle button{position:relative;z-index:1;min-width:112px;padding:11px 24px;border-radius:999px;font-weight:750;font-size:15px;
+  color:color-mix(in oklab,var(--ink) 62%,transparent);transition:color .3s var(--ease-soft)}
+.toggle button.on{color:#fff}
+.toggle-note{display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;background:var(--mint);
+  color:#10232E;font-weight:750;font-size:14px;white-space:nowrap}
+.receipts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px);
+  margin-top:clamp(44px,5vw,64px);align-items:start}
+.receipt{position:relative;cursor:default;filter:drop-shadow(0 26px 34px rgba(16,35,46,.14))}
+.receipt-roll{position:absolute;z-index:3;top:0;left:-10px;right:-10px;height:19px;border-radius:999px;background:var(--deep);
+  box-shadow:inset 0 -5px 9px rgba(0,0,0,.22),inset 0 3px 5px rgba(255,255,255,.16)}
+.receipt-paper{position:relative;margin-top:10px;background:var(--paper);border-radius:18px 18px 0 0;
+  padding:38px 30px 42px;transition:background .6s var(--ease-soft);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) bottom/calc(100%/13) 14px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) bottom/calc(100%/13) 14px repeat-x}
+.receipt.mid .receipt-paper{background:var(--mint2)}
+.receipt-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.receipt-brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;letter-spacing:.12em}
+.receipt-brand .tooth-mark{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--teal)}
+.receipt-brand .tooth-mark svg{width:21px;height:21px}
+.receipt-no{font-size:12.5px;font-weight:750;letter-spacing:.08em;color:color-mix(in oklab,var(--ink) 52%,transparent);white-space:nowrap}
+.receipt-rule{height:1.5px;margin:20px 0 14px;background:color-mix(in oklab,var(--ink) 13%,transparent)}
+.receipt-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13.5px;font-weight:650;
+  color:color-mix(in oklab,var(--ink) 58%,transparent)}
+.receipt-meta span:last-child{text-align:right}
+.plan-row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin-top:24px}
+.receipt .plan{font-size:clamp(30px,2.45vw,35px);line-height:1.05;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
+.most{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:5px 11px 5px 6px;border-radius:999px;background:var(--deep);
+  color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.11em;white-space:nowrap}
+.most .spark{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--deep)}
+.most .spark svg{width:13px;height:13px}
+.plan-desc{margin-top:10px;font-size:15px;line-height:1.55;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+.receipt .amount{display:flex;align-items:baseline;margin-top:18px;font-size:clamp(64px,5.8vw,84px);
+  font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.receipt .amount small{margin-left:12px;font-size:15px;font-weight:700;letter-spacing:0;
+  color:color-mix(in oklab,var(--ink) 58%,transparent);white-space:nowrap}
+.receipt-details{list-style:none;margin-top:24px;padding-top:8px;border-top:2px dashed color-mix(in oklab,var(--ink) 18%,transparent)}
+.receipt-details li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;
+  padding:11px 0;font-size:15px;font-weight:600}
+.receipt-details li i{height:1px;border-bottom:2px dotted color-mix(in oklab,var(--ink) 24%,transparent);transform:translateY(-3px)}
+.receipt-details li b{font-weight:800;white-space:nowrap}
+.receipt .total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:8px;padding:18px 0 4px;
+  border-top:2px dashed color-mix(in oklab,var(--ink) 18%,transparent);font-size:16.5px}
+.receipt .total span{font-weight:700}
+.receipt .total b{font-weight:800;text-align:right;white-space:nowrap}
+.receipt .btn{position:relative;width:100%;min-height:58px;justify-content:center;margin-top:22px;padding:9px 58px;
+  box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ink) 16%,transparent)}
+.receipt .btn:hover,.receipt .btn:focus-visible{transform:none;background:var(--mint);color:#10232E}
+.receipt .btn .arr{position:absolute;right:7px;top:50%;width:44px;height:44px;transform:translateY(-50%);
+  transition:transform .35s var(--ease-soft),background .35s,color .35s}
+.receipt .btn:hover .arr,.receipt .btn:focus-visible .arr{transform:translateY(-50%) rotate(-45deg)}
+.receipt .btn-dark{box-shadow:none}
+.receipt .btn-dark .arr{background:var(--mint);color:var(--deep)}
+.receipt .btn-dark:hover .arr,.receipt .btn-dark:focus-visible .arr{background:#fff;color:#10232E}
+.receipt .btn-light .arr{background:var(--deep);color:#fff}
+.receipt .btn-light:hover .arr,.receipt .btn-light:focus-visible .arr{background:#fff;color:#10232E}
+.receipt-thanks{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px;padding-top:20px;
+  border-top:2px dashed color-mix(in oklab,var(--ink) 18%,transparent)}
+.receipt .thanks{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;line-height:1.15;color:var(--teal)}
+.receipt-mascot{width:52px;height:52px;flex:none}
+
+/* ============ FAQ ============ */
+.faq{padding:clamp(50px,7vw,100px) 0}
+.faq-grid{display:grid;grid-template-columns:.9fr 1.25fr;gap:clamp(36px,6vw,90px);align-items:start}
+.contact-card{margin-top:36px;border-radius:24px;padding:26px;background:var(--mint2);display:flex;gap:18px;align-items:center}
+.contact-card img{width:66px;height:66px;border-radius:50%;object-fit:cover;flex:none}
+.contact-card b{display:block;font-size:17px}
+.contact-card p{color:color-mix(in oklab,var(--ink) 68%,transparent);font-size:14.5px}
+.contact-card .btn{margin-left:auto;flex:none}
+.faq-list{display:grid;gap:13px}
+.faq-item{background:var(--paper);border-radius:20px;box-shadow:0 10px 30px rgba(16,35,46,.07),inset 0 0 0 1px color-mix(in oklab,var(--ink) 6%,transparent);overflow:hidden;transition:background .45s var(--ease-soft)}
+.faq-item.open{background:var(--mint2)}
+.faq-q{width:100%;display:flex;align-items:center;gap:18px;text-align:left;padding:23px 26px;font-size:17.5px;font-weight:750;letter-spacing:-.01em}
+.faq-q .ic{margin-left:auto;width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--mint2);font-size:21px;font-weight:600;transition:.45s var(--ease-soft)}
+.faq-item.open .faq-q .ic{background:var(--deep);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s var(--ease-hard)}
+.faq-a p{padding:0 26px 26px;color:color-mix(in oklab,var(--ink) 72%,transparent);max-width:58ch}
+
+/* ============ EMERGENCIES ============ */
+.emerg{padding:clamp(30px,4vw,56px) var(--frame) 0}
+.emerg-box{position:relative;overflow:hidden;isolation:isolate;max-width:calc(var(--max) + 120px);margin:0 auto;background:var(--deep);color:var(--on-teal);
+  border-radius:calc(var(--radius) + 8px);padding:clamp(40px,5.5vw,72px);display:grid;grid-template-columns:1.25fr .95fr;
+  gap:clamp(34px,5vw,76px);align-items:center;transition:background .6s var(--ease-soft)}
+.emerg-box::before{content:"";position:absolute;z-index:0;left:clamp(-260px,-14vw,-120px);top:50%;width:min(58vw,680px);aspect-ratio:1;
+  transform:translateY(-50%);border-radius:50%;pointer-events:none;
+  background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.13) 0 1.5px,transparent 1.5px 30px);
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 52%,transparent 72%);
+          mask:radial-gradient(circle at 50% 50%,#000 52%,transparent 72%)}
+.emerg-copy,.emerg-cards{position:relative;z-index:1}
+.emerg-box h2{margin:0 0 clamp(30px,4vw,46px);color:#fff;font-size:clamp(40px,4.6vw,66px);line-height:1.02}
+.phone-row{display:flex;align-items:center;gap:clamp(14px,2vw,20px)}
+.phone-icon{width:58px;height:58px;flex:none;border-radius:50%;background:#fff;color:var(--coral);display:grid;place-items:center}
+.phone-big{display:block;font-size:clamp(34px,4.4vw,62px);line-height:1.05;font-weight:800;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.emerg-call{margin-top:clamp(26px,3.4vw,38px)}
+.emerg-call .arr{transition:transform .35s var(--ease-soft),background .35s,color .35s}
+.emerg-call:hover,.emerg-call:focus-visible{transform:none;background:var(--mint);color:#10232E}
+.emerg-call:hover .arr,.emerg-call:focus-visible .arr{transform:rotate(-45deg);background:#fff;color:var(--deep)}
+.emerg-cards{display:grid;gap:13px}
+.emerg-card{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:20px;cursor:default;
+  background:color-mix(in oklab,var(--on-teal) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--on-teal) 16%,transparent)}
+.emerg-card .ck{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;color:var(--teal);display:grid;place-items:center}
+.emerg-card b{display:block;font-size:16.5px;color:#fff}
+.emerg-card p{color:color-mix(in oklab,var(--on-teal) 78%,transparent);font-size:14.5px;margin-top:3px}
+
+/* ============ BOOKING ============ */
+.booking{padding:clamp(80px,10vw,140px) 0}
+.book-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,4.5vw,64px);align-items:start}
+.studio-card{overflow:hidden;border-radius:calc(var(--radius) + 6px);background:var(--mint2);color:var(--ink);
+  box-shadow:0 28px 60px rgba(16,35,46,.14),inset 0 0 0 1px color-mix(in oklab,var(--ink) 7%,transparent);
+  transition:background .6s var(--ease-soft)}
+.book-photo{position:relative;height:clamp(300px,34vw,430px);overflow:hidden;cursor:default}
+.book-photo img{width:100%;height:100%;object-fit:cover}
+.book-photo::after{content:"";position:absolute;inset:38% 0 0;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,var(--mint2) 92%)}
+.studio-copy{position:relative;padding:0 clamp(26px,3.4vw,42px) clamp(28px,3.4vw,40px);margin-top:clamp(-58px,-4vw,-38px)}
+.studio-copy h2{font-size:clamp(34px,3.6vw,54px);line-height:1.04;margin-bottom:clamp(22px,3vw,34px)}
+.defs{display:grid}
+.defs div{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:13px 0}
+.defs dt{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:color-mix(in oklab,var(--ink) 55%,transparent);padding-top:4px}
+.defs dd{font-weight:650;line-height:1.55}
+.defs a{white-space:nowrap}
+.book-card{position:relative;background:var(--paper);border-radius:calc(var(--radius) + 6px);padding:clamp(28px,3.6vw,44px);
+  box-shadow:0 32px 70px rgba(16,35,46,.14),inset 0 0 0 1px color-mix(in oklab,var(--ink) 7%,transparent)}
+.book-card h3{font-size:clamp(30px,3vw,42px);line-height:1.08;margin-bottom:clamp(26px,3vw,36px)}
+.pick-label{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 55%,transparent);margin:26px 0 12px}
+.pick-label:first-of-type{margin-top:0}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.day{padding:12px 4px 13px;border-radius:18px;text-align:center;background:var(--bg);cursor:pointer;
+  box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ink) 10%,transparent);transition:background .3s var(--ease-soft),color .3s,box-shadow .3s}
+.day small{display:block;font-size:11.5px;font-weight:750;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.day b{display:block;font-size:25px;line-height:1.15;font-weight:800;margin-top:2px}
+.day:hover:not(.on),.day:focus-visible:not(.on){box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--ink) 58%,transparent)}
+.day.on{background:var(--deep);color:#fff;box-shadow:none}
+.day.on small{color:rgba(255,255,255,.74)}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.time{padding:14px 6px;border-radius:999px;font-weight:750;font-size:15.5px;background:var(--bg);cursor:pointer;
+  box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ink) 10%,transparent);transition:background .3s var(--ease-soft),color .3s,box-shadow .3s}
+.time:hover:not(.on),.time:focus-visible:not(.on){box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--ink) 42%,transparent)}
+.time.on{background:var(--mint);color:#10232E;box-shadow:inset 0 0 0 2px var(--deep)}
+.summary{margin-top:30px;padding-top:24px;border-top:2px dashed color-mix(in oklab,var(--ink) 18%,transparent)}
+.summary strong{display:block;font-size:17px;line-height:1.35;color:var(--ink)}
+.summary p{margin-top:5px;font-size:13.5px;font-weight:600;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.request-btn{width:100%;justify-content:center;margin-top:22px;position:relative;padding:11px 11px 11px 26px}
+.request-btn .arr{display:none;transition:transform .35s var(--ease-soft),background .35s,color .35s}
+.request-btn.is-inactive{background:color-mix(in oklab,var(--ink) 13%,var(--mint2));
+  color:color-mix(in oklab,var(--ink) 48%,transparent);cursor:default;pointer-events:none}
+.request-btn.is-active{background:var(--deep);color:#fff;cursor:pointer}
+.request-btn.is-active .arr{display:grid;background:var(--mint);color:var(--deep)}
+.request-btn.is-active:hover,.request-btn.is-active:focus-visible{transform:none;background:var(--mint);color:#10232E}
+.request-btn.is-active:hover .arr,.request-btn.is-active:focus-visible .arr{transform:rotate(-45deg);background:#fff;color:var(--deep)}
+.confetti{position:absolute;pointer-events:none;z-index:5}
+
+/* ============ CTA + FOOTER ============ */
+.cta{padding:0 var(--frame) var(--frame)}
+.cta-box{position:relative;max-width:calc(var(--max) + 120px);margin:0 auto;background:var(--deep);color:var(--on-teal);
+  border-radius:28px;overflow:hidden;padding:clamp(56px,7vw,96px) clamp(26px,6vw,84px) 0;transition:background .6s var(--ease-soft)}
+.cta-top{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);
+  gap:clamp(28px,5vw,72px);align-items:center}
+.cta h2{font-size:clamp(40px,6.4vw,98px);color:#fff}
+.cta h2 .serif{font-size:.82em}
+.cta .btn{margin-top:clamp(30px,4vw,44px)}
+.cta .btn:hover,.cta .btn:focus-visible{transform:none;background:var(--mint);color:#10232E}
+.cta .btn .arr{transition:transform .35s var(--ease-soft),background .35s,color .35s}
+.cta .btn:hover .arr,.cta .btn:focus-visible .arr{transform:rotate(-45deg);background:#fff;color:#10232E}
+/* mascot stage: fixed concentric circles centred exactly behind the tooth */
+.mascot-stage{position:relative;width:min(100%,520px);aspect-ratio:1;margin-left:auto;cursor:default}
+.mascot-stage::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.16) 0 1.5px,transparent 1.5px 27px);
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 58%,transparent 72%);
+          mask:radial-gradient(circle at 50% 50%,#000 58%,transparent 72%)}
+.tooth-entry{position:absolute;inset:0;display:grid;place-items:center;will-change:transform}
+.tooth-sway{width:62%;animation:tooth-sway 9s ease-in-out infinite alternate;will-change:transform}
+.big-tooth{display:block;width:100%;height:auto;overflow:visible}
+@keyframes tooth-sway{
+  from{transform:translate(-13px,3px) rotate(-4.5deg)}
+  to{transform:translate(13px,-4px) rotate(4.5deg)}}
+.big-tooth .eyes-closed{opacity:0}
+.big-tooth .eyes-open{animation:tooth-blink 6.5s ease-in-out infinite}
+@keyframes tooth-blink{0%,92%,100%{opacity:1}95%{opacity:0}}
+.mascot-stage.eyes-shut .big-tooth .eyes-open{animation:none;opacity:0}
+.mascot-stage.eyes-shut .big-tooth .eyes-closed{opacity:1}
+/* circular badge: slow continuous clockwise rotation, light blue centre */
+.badge-circle{position:relative;z-index:2;width:142px;height:142px;cursor:default}
+.badge-circle svg{display:block;width:100%;height:100%;overflow:visible}
+.badge-circle .spin{animation:spin 18s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.footer{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:36px;
+  margin-top:clamp(44px,6vw,72px);padding:clamp(36px,4.5vw,54px) 0 40px}
+.footer h4{font-size:12.5px;font-weight:750;letter-spacing:.06em;
+  color:color-mix(in oklab,var(--on-teal) 58%,transparent);margin-bottom:18px}
+.footer ul{list-style:none;display:grid;gap:13px}
+.footer ul a{font-size:17px;font-weight:650;color:#fff;cursor:default}
+.footer ul a:focus-visible,.foot-bottom a:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:4px}
+.foot-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:20px 0 28px;border-top:1px solid color-mix(in oklab,var(--on-teal) 22%,transparent);
+  font-size:13.5px;font-weight:600;color:color-mix(in oklab,var(--on-teal) 72%,transparent)}
+.foot-bottom nav{display:flex;gap:28px}
+.foot-bottom a{cursor:default}
+
+/* reveal defaults (JS animates from these only when motion allowed) */
+html.motion [data-reveal]{opacity:0}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1020px){
+  .nav-links{display:none}
+  .two-col,.first-grid,.faq-grid,.book-grid,.emerg-box{grid-template-columns:1fr}
+  .rev-grid{grid-template-columns:1fr}
+  .rev-left{position:static}
+  .res-head{grid-template-columns:1fr;gap:18px}
+  .res-head .lead{justify-self:start}
+  .res-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;
+    grid-template-areas:"rating rating" "ontime smiles" "wait wait"}
+  .badges{grid-template-columns:repeat(2,1fr);gap:86px 20px}
+  .membership-head{grid-template-columns:1fr}
+  .membership-controls{padding-bottom:0}
+  .receipts{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}
+  .first-media{position:relative;top:0;max-height:none;aspect-ratio:4/3}
+  .cta-top{grid-template-columns:1fr}
+  .mascot-stage{margin:0 auto;width:min(78vw,440px)}
+  .footer{grid-template-columns:1fr 1fr}
+  .footer .badge-cell{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .treat-box{height:calc(100svh - 24px)}
+  .treat-box .sec-head h2{font-size:clamp(30px,8.8vw,38px)}
+  .treat-box .lead{font-size:15px;line-height:1.5}
+  .tcard{width:min(82vw,332px)}
+  .tcard .ph{min-height:138px}
+  .hero-photos .hph.edge{display:none}
+  .hph.mid{width:44vw;height:58vw}
+  .acc{height:480px;gap:6px}
+  .acc-item{flex-basis:36px;border-radius:20px}
+  .acc-item .age{top:12px;left:12px;padding:6px 11px;font-size:10.5px}
+  .acc-item .vtitle{right:9px;bottom:16px;font-size:16px}
+  .acc-card{left:16px;bottom:18px;width:calc(100% - 32px);max-width:300px}
+  .acc-card h3{font-size:28px}
+  .acc-card p{font-size:14px;line-height:1.5}
+  .res-grid{grid-template-columns:1fr;grid-template-areas:"rating" "ontime" "smiles" "wait"}
+  .res-wait{flex-direction:column;padding:28px}
+  .res-wait .wait-copy{padding:0;flex:none}
+  .wait-divider{border-left:none;border-top:2px dashed rgba(16,35,46,.28);margin:24px -28px 0}
+  .wait-divider::before{top:-13px;left:-13px}
+  .wait-divider::after{bottom:auto;top:-13px;left:auto;right:-13px}
+  .wait-chart{padding:24px 0 0}
+  .floss-stage{padding-top:112px}
+  .floss-box{width:76px;height:96px;top:-12px;right:0;padding:44px 6px 8px}
+  .floss-box svg{width:24px;height:24px}
+  .badges{grid-template-columns:1fr;gap:86px;max-width:390px;margin:0 auto}
+  .rev-cols{grid-template-columns:1fr}
+  .rev-col:nth-child(2){display:none}
+  .toggle button{min-width:104px;padding:11px 18px}
+  .receipt-paper{padding:36px 24px 40px}
+  .receipt .amount{font-size:68px}
+  .days{gap:6px}
+  .day{padding:10px 2px 11px;border-radius:15px}
+  .day small{font-size:10.5px}
+  .day b{font-size:21px}
+  .times{grid-template-columns:repeat(3,1fr);gap:7px}
+  .time{font-size:14.5px;padding:13px 3px}
+  .defs div{grid-template-columns:86px 1fr;gap:14px}
+  .phone-icon{width:48px;height:48px}
+  .phone-big{font-size:clamp(29px,8.6vw,40px)}
+  .footer{grid-template-columns:1fr;gap:30px}
+  .mascot-stage{width:min(86vw,380px)}
+  .nav .btn span.txt{display:none}
+  .nav .btn{padding-left:7px}
+  .theme-menu{right:0}
+  .contact-card{flex-wrap:wrap}
+  .contact-card .btn{margin-left:0}
+}
+@media(max-height:720px){
+  .treat-box .sec-head h2{font-size:clamp(28px,3.4vw,42px)}
+  .treat-box .lead{display:none}
+  .tcard .ph{min-height:104px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .badge-circle .spin,.tooth-sway,.big-tooth .eyes-open{animation:none!important}
+  .tooth-sway{transform:none}
+  .big-tooth .eyes-open{opacity:1}
+  .big-tooth .eyes-closed{opacity:0}
+}
+</style>
+</head>
+<body>
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <a class="logo" href="#top" aria-label="Odonto home">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="var(--mint)" stroke="var(--deep)" stroke-width="2.6" transform="translate(4.5,2) scale(.82)"/><circle cx="19" cy="19" r="1.9" fill="#10232E"/><circle cx="29" cy="19" r="1.9" fill="#10232E"/><path d="M19.5 25c1.6 1.8 7.4 1.8 9 0" stroke="#10232E" stroke-width="2.2" stroke-linecap="round"/></svg>
+    Odonto
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#treatments">Treatments</a>
+    <a href="#who">Who we treat</a>
+    <a href="#dentists">Dentists</a>
+    <a href="#membership">Membership</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose colour theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4.5-1.6-7-5.2-7-10V4h7c4.8 0 8 2.6 8 7.2C20 16.5 16.4 20.4 12 21Z"/><path d="M12 21c0-6 2.4-10.4 6.4-13.6"/></svg>
+    </button>
+    <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour themes">
+      <p>Colour theme</p>
+      <button class="theme-opt" role="menuitemradio" aria-checked="true" data-set-theme="mint"><span class="dot" style="background:linear-gradient(135deg,#B8E2F6,#11587C)"></span>Mint<span class="check">&#10003;</span></button>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-set-theme="dark"><span class="dot" style="background:linear-gradient(135deg,#F2E4C9,#28282B)"></span>Dark<span class="check">&#10003;</span></button>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-set-theme="ocean"><span class="dot" style="background:linear-gradient(135deg,#BCD6F2,#163A63)"></span>Ocean<span class="check">&#10003;</span></button>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-set-theme="blossom"><span class="dot" style="background:linear-gradient(135deg,#F3CBD8,#6B2F45)"></span>Blossom<span class="check">&#10003;</span></button>
+      <button class="theme-opt" role="menuitemradio" aria-checked="false" data-set-theme="sand"><span class="dot" style="background:linear-gradient(135deg,#E8D3B8,#5A3D2B)"></span>Sand<span class="check">&#10003;</span></button>
+    </div>
+    <a class="btn btn-dark" href="#booking"><span class="txt">Book a visit</span><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></span></a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal><i></i>Now welcoming new patients</span>
+    <h1 id="heroTitle">Soft hands for <span class="serif">every kind</span> of smile</h1>
+    <p class="sub" data-reveal>A small neighbourhood studio where appointments run on time, prices are agreed before we begin, and nobody is rushed out of the chair.</p>
+    <div class="hero-cta" data-reveal>
+      <a class="btn btn-dark" href="#booking">Book a visit<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></span></a>
+      <a class="btn btn-light" href="#treatments">See treatments<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+    </div>
+    <div class="hero-meta" data-reveal>
+      <div class="rating">
+        <div class="avatars">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=900&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="">
+        </div>
+        <div><b>4.9</b> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>from 1,240 patient reviews</small></div>
+      </div>
+      <div class="slot-pill">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <div><small>NEXT FREE SLOT</small><b id="nextSlot">Tue &middot; 9:30</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-photos">
+    <figure class="hph edge l" data-reveal><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Dentist examining a patient"></figure>
+    <figure class="hph mid" data-reveal><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt="Dental check-up in a bright studio"><figcaption class="tag">3D scan, no goop</figcaption></figure>
+    <figure class="hph mid" data-reveal><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Patient smiling after treatment"><figcaption class="tag">Brighter in one visit</figcaption></figure>
+    <figure class="hph edge r" data-reveal><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Calm dental treatment room"></figure>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="intro">
+  <div class="intro-panel" data-reveal>
+    <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=80" alt="Inside the Odonto studio">
+    <div class="intro-copy">
+      <span class="eyebrow">Our promise</span>
+      <h2>Unhurried visits. Honest prices. <span class="serif">Nothing</span> done without your say-so.</h2>
+      <p>We explain every option in plain words, write the cost down before treatment starts, and stop whenever you raise a hand. That is the whole philosophy.</p>
+      <a class="u-link" href="#first-visit">How a first visit works</a>
+    </div>
+    <a class="intro-arrow" href="#first-visit" aria-label="How a first visit works"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-label="Good to know">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ============ BIG PARAGRAPH ============ -->
+<section class="bigpara">
+  <div class="wrap">
+    <p id="bigPara">Most people put off the dentist because the last visit felt rushed, confusing, or quietly expensive. <img class="pill-img" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt=""> We built Odonto to feel the opposite: one calm room, one familiar face, and a written plan you actually understand <img class="pill-img" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt=""> before anyone picks up an instrument.</p>
+    <div class="founder" data-reveal>
+      <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80" alt="Portrait of the studio founder">
+      <div><b>Dr. Ana Wijaya</b><small>Founder, since 2019</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASTE BAND: ribbon squeezed across into treatments ============ -->
+<div class="paste-band" id="pasteBand" aria-hidden="true">
+  <svg viewBox="0 0 1440 270" fill="none">
+    <path class="paste-line" pathLength="1" d="M-70 196C150 96 330 238 560 150 760 74 920 196 1110 128 1200 96 1260 104 1318 122" stroke="#10232E" stroke-width="45"/>
+    <path class="paste-line" pathLength="1" d="M-70 196C150 96 330 238 560 150 760 74 920 196 1110 128 1200 96 1260 104 1318 122" stroke="#FFFFFF" stroke-width="39"/>
+    <path class="paste-line" pathLength="1" d="M-70 196C150 96 330 238 560 150 760 74 920 196 1110 128 1200 96 1260 104 1318 122" stroke="#B8E2F6" stroke-width="25"/>
+    <path class="paste-line" pathLength="1" d="M-70 196C150 96 330 238 560 150 760 74 920 196 1110 128 1200 96 1260 104 1318 122" stroke="#FFFFFF" stroke-width="13"/>
+    <path class="paste-line" pathLength="1" d="M-70 196C150 96 330 238 560 150 760 74 920 196 1110 128 1200 96 1260 104 1318 122" stroke="#E0806A" stroke-width="5"/>
+    <g class="paste-tube" id="pasteTube" transform="translate(1318 122) rotate(-26)">
+      <g class="paste-tube-body" id="pasteTubeBody">
+        <path d="M6 -13 L34 -30 L34 30 L6 13 Z" fill="#D8E4EC" stroke="#10232E" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="-8" y="-14" width="16" height="28" rx="4" fill="#11587C" stroke="#10232E" stroke-width="3"/>
+        <path d="M34 -30 L196 -40 Q214 -40 214 -22 L214 22 Q214 40 196 40 L34 30 Z" fill="#FFFFFF" stroke="#10232E" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M34 -30 L92 -33 L92 33 L34 30 Z" fill="#B8E2F6"/>
+        <path d="M92 -33 C116 -18 132 18 156 4 L156 36 Q130 22 114 36 L92 33 Z" fill="#E0806A" opacity=".88"/>
+        <path d="M156 -36 L196 -40 Q214 -40 214 -22 L214 22 Q214 40 196 40 L156 36 Z" fill="#11587C"/>
+        <path d="M196 -40 L214 -40 M196 40 L214 40" stroke="#10232E" stroke-width="3"/>
+        <text x="66" y="6" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="#10232E">mint</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ TREATMENTS ============ -->
+<section class="treatments" id="treatments">
+  <div class="treat-box" id="treatBox">
+    <div class="sec-head">
+      <span class="eyebrow">Treatments</span>
+      <h2 data-split>Five treatments, one <span class="serif">calm studio</span></h2>
+      <p class="lead">Everything starts with a look and a conversation. Scroll sideways through the menu; durations and starting prices are on every card.</p>
+    </div>
+    <div class="treat-viewport">
+      <div class="treat-track" id="treatTrack">
+        <article class="tcard" style="background:#FBF3DF">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt="Check-up and clean"></div>
+          <div class="tear"></div>
+          <div class="meta"><span class="num">01</span><span class="dur">45 min</span></div>
+          <h3>Check-up &amp; clean</h3>
+          <p>A gentle exam, 3D scan, polish and a written plan for anything we spot, with photos you can take home.</p>
+          <div class="foot"><div class="price"><small>from</small>$65</div><a class="go" href="#booking" aria-label="Book check-up and clean"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
+        </article>
+        <article class="tcard" style="background:#E0F2FB">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Bright smile after whitening"></div>
+          <div class="tear"></div>
+          <div class="meta"><span class="num">02</span><span class="dur">60 min</span></div>
+          <h3>Whitening</h3>
+          <p>Enamel-safe brightening in a single sitting, matched to your natural shade so it never looks done.</p>
+          <div class="foot"><div class="price"><small>from</small>$180</div><a class="go" href="#booking" aria-label="Book whitening"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
+        </article>
+        <article class="tcard" style="background:#F7EBC8">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Clear aligner fitting"></div>
+          <div class="tear"></div>
+          <div class="meta"><span class="num">03</span><span class="dur">about 6 months</span></div>
+          <h3>Clear aligners</h3>
+          <p>Nearly invisible trays, a 3D preview of your future smile, and check-ins that take fifteen minutes.</p>
+          <div class="foot"><div class="price"><small>from</small>$1,450</div><a class="go" href="#booking" aria-label="Book aligner consult"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
+        </article>
+        <article class="tcard" style="background:#F9E4DA">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Implant treatment room"></div>
+          <div class="tear"></div>
+          <div class="meta"><span class="num">04</span><span class="dur">10-year warranty</span></div>
+          <h3>Implants</h3>
+          <p>A permanent replacement that chews like your own tooth, planned digitally and placed in one calm visit.</p>
+          <div class="foot"><div class="price"><small>from</small>$1,900</div><a class="go" href="#booking" aria-label="Book implant consult"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
+        </article>
+        <article class="tcard" style="background:#DFF2E4">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80" alt="Child smiling at the dentist">
+        </div>
+          <div class="tear"></div>
+          <div class="meta"><span class="num">05</span><span class="dur">20 min</span></div>
+          <h3>Kids' first visits</h3>
+          <p>Short, playful appointments that end with a sticker and zero fear of the chair, for ages three and up.</p>
+          <div class="foot"><div class="price"><small>from</small>$40</div><a class="go" href="#booking" aria-label="Book kids visit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
+        </article>
+        <article class="tcard cta-card">
+          <h3>Not sure what you need?</h3>
+          <p>Book the check-up. We will look together, explain the options, and you decide with the full picture in hand.</p>
+          <a class="btn btn-white" href="#booking">Start with a check-up<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></span></a>
+        </article>
+      </div>
+    </div>
+    <div class="treat-progress"><span id="treatNow">01</span><div class="bar"><i id="treatBar"></i></div><span>05</span></div>
+  </div>
+</section>
+
+<!-- ============ WHITENING ============ -->
+<section class="whitening">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">Whitening preview</span>
+      <h2 data-split>Drag to see <span class="serif">eight shades</span> brighter</h2>
+      <p class="lead">One sitting, about an hour, and most patients leave several shades lighter with zero sensitivity afterwards. Slide the handle to preview the difference.</p>
+      <p style="margin-top:24px"><a class="btn btn-dark" href="#booking">Plan my whitening<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></span></a></p>
+      <p class="sim-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Simulated preview on a stock photo, not a patient result. Real outcomes vary from person to person.</p>
+    </div>
+    <div data-reveal>
+      <div class="ba" id="ba">
+        <img class="before" src="https://images.pexels.com/photos/3762441/pexels-photo-3762441.jpeg?auto=compress&cs=tinysrgb&w=1100&h=880&fit=crop" alt="Close-up smile showing teeth before whitening, simulated">
+        <img class="after" src="https://images.pexels.com/photos/3762441/pexels-photo-3762441.jpeg?auto=compress&cs=tinysrgb&w=1100&h=880&fit=crop" alt="Close-up smile showing teeth after whitening, simulated">
+        <span class="lbl b">BEFORE</span><span class="lbl a">AFTER</span>
+        <div class="divider"></div>
+        <div class="handle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+        <input type="range" id="baRange" min="0" max="100" value="47" aria-label="Before and after comparison slider">
+      </div>
+      <div class="shades" aria-hidden="true">
+        <div class="row" id="shadeRow"></div>
+        <div class="marks"><span style="left:12.5%">A3 &middot; before</span><span style="left:87.5%">B1 &middot; after</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MASCOT BAND ============ -->
+<div class="mascot-band" id="mascotBand" aria-hidden="true">
+  <svg class="ribbon-svg" id="walkerSvg" viewBox="0 0 1440 230" fill="none" preserveAspectRatio="none">
+    <path class="paste-line" pathLength="1" d="M-50 158C220 74 430 206 720 138 1010 70 1210 188 1490 104" stroke="#10232E" stroke-width="42"/>
+    <path class="paste-line" pathLength="1" d="M-50 158C220 74 430 206 720 138 1010 70 1210 188 1490 104" stroke="#FFFFFF" stroke-width="36"/>
+    <path class="paste-line" pathLength="1" d="M-50 158C220 74 430 206 720 138 1010 70 1210 188 1490 104" stroke="#B8E2F6" stroke-width="23"/>
+    <path class="paste-line" pathLength="1" d="M-50 158C220 74 430 206 720 138 1010 70 1210 188 1490 104" stroke="#FFFFFF" stroke-width="12"/>
+    <path class="paste-line" pathLength="1" d="M-50 158C220 74 430 206 720 138 1010 70 1210 188 1490 104" stroke="#E0806A" stroke-width="5"/>
+  </svg>
+  <div class="walker" id="walker">
+    <div class="bob">
+      <svg viewBox="0 0 140 170" fill="none">
+        <g class="leg-l"><path d="M52 138l-6 22" stroke="#10232E" stroke-width="7" stroke-linecap="round"/><ellipse cx="42" cy="164" rx="13" ry="6" fill="#E0806A"/></g>
+        <g class="leg-r"><path d="M88 138l8 20" stroke="#10232E" stroke-width="7" stroke-linecap="round"/><ellipse cx="100" cy="162" rx="13" ry="6" fill="#11587C"/></g>
+        <path d="M38 14C24 14 14 26 14 42c0 11 4.4 17.6 6.6 27.4 2.2 10.4 3.3 23.6 6 34 1.9 7.4 11.5 8.2 14.8 1.4C45 97.2 47.2 84.6 54 84.6s9 12.6 12.6 20.2c3.3 6.8 12.9 6 14.8-1.4 2.7-10.4 3.8-23.6 6-34C89.6 59.6 94 53 94 42 94 26 84 14 70 14c-6.4 0-8.2 3-16 3s-9.6-3-16-3Z" fill="#FFFFFF" stroke="#10232E" stroke-width="4" transform="translate(16,-2)"/>
+        <circle cx="56" cy="48" r="4.4" fill="#10232E"/>
+        <circle cx="84" cy="48" r="4.4" fill="#10232E"/>
+        <circle cx="57.6" cy="46.4" r="1.5" fill="#fff"/>
+        <circle cx="85.6" cy="46.4" r="1.5" fill="#fff"/>
+        <path d="M58 63c4 5 20 5 24 0" stroke="#10232E" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="44" cy="60" r="6.5" fill="#F4B8A8" opacity=".85"/>
+        <circle cx="96" cy="60" r="6.5" fill="#F4B8A8" opacity=".85"/>
+        <path d="M22 74c-8 3-13 9-15 17M118 70c8-2 14-8 17-16" stroke="#10232E" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WHO WE TREAT ============ -->
+<section class="who" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Who we treat</span>
+      <h2 data-split>Care shaped around <span class="serif">who is in</span> the chair</h2>
+      <p class="lead">A nervous seven-year-old and a busy founder need different appointments. Hover or tap a column to see how we adapt.</p>
+    </div>
+    <div class="acc" id="acc">
+      <button class="acc-item active" aria-expanded="true" style="--ph:url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80')">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80" alt="Child patient">
+        <span class="age">Ages 3 to 12</span>
+        <span class="vtitle">Kids</span><span class="acc-card"><h3>Kids</h3><p>Short visits, parent in the room, and every tool introduced before it is used. Fear never gets a foothold.</p><ul><li>First-visit tour</li><li>Fluoride</li><li>Sealants</li></ul></span>
+      </button>
+      <button class="acc-item" aria-expanded="false" style="--ph:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80')">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Teen patient">
+        <span class="age">Ages 13 to 19</span>
+        <span class="vtitle">Teens</span><span class="acc-card"><h3>Teens</h3><p>Aligners that fit school photos and sports, plus honest talk about wisdom teeth before they become a problem.</p><ul><li>Clear aligners</li><li>Sports guards</li><li>Wisdom checks</li></ul></span>
+      </button>
+      <button class="acc-item" aria-expanded="false" style="--ph:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80')">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80" alt="Patient who feels anxious">
+        <span class="age">Any age</span>
+        <span class="vtitle">Anxious patients</span><span class="acc-card"><h3>Anxious patients</h3><p>Noise-cancelling headphones, a stop signal we always honour, and sedation on request. You set the pace.</p><ul><li>Stop signal</li><li>Sedation</li><li>Longer slots</li></ul></span>
+      </button>
+      <button class="acc-item" aria-expanded="false" style="--ph:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80')">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Adult patient">
+        <span class="age">Ages 20 to 64</span>
+        <span class="vtitle">Adults</span><span class="acc-card"><h3>Adults</h3><p>Early, evening and Saturday slots around work, with the full cost agreed in writing before we start.</p><ul><li>Whitening</li><li>Implants</li><li>Crowns</li></ul></span>
+      </button>
+      <button class="acc-item" aria-expanded="false" style="--ph:url('https://images.unsplash.com/photo-1447005497901-b3e9ee359928?auto=format&fit=crop&w=900&q=80')">
+        <img src="https://images.unsplash.com/photo-1447005497901-b3e9ee359928?auto=format&fit=crop&w=900&q=80" alt="Senior patient">
+        <span class="age">Ages 65 and up</span>
+        <span class="vtitle">Seniors</span><span class="acc-card"><h3>Seniors</h3><p>Step-free access, unhurried explanations in large print, and gentle care for roots, gums and dentures.</p><ul><li>Denture care</li><li>Gum health</li><li>Home visits*</li></ul></span>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- ============ FIRST VISIT ============ -->
+<section class="first" id="first-visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Your first visit</span>
+      <h2 data-split>From hello to a <span class="serif">clear plan</span> in one hour</h2>
+    </div>
+    <div class="first-grid">
+      <div class="first-media" id="firstMedia">
+        <img class="on" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Booking a visit">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt="Talking through the scan">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Check and clean">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Leaving with a plan and a smile">
+        <div class="ruler" aria-hidden="true"><i class="fill" id="rulerFill"></i><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      </div>
+      <div class="steps" id="steps">
+        <article class="step on">
+          <span class="when">Before you arrive</span>
+          <h3>Book in two minutes</h3>
+          <p>Pick a day and time below. We confirm by message within the hour during opening times, no phone tag.</p>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Evening and Saturday slots</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Free rescheduling up to 4 hours before</li>
+          </ul>
+        </article>
+        <article class="step">
+          <span class="when">Minutes 0 to 15</span>
+          <h3>Talk, then scan</h3>
+          <p>Coffee or tea first. Tell us what bothers you, then a painless 3D scan replaces the old goopy moulds.</p>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>No moulds, no gagging</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>See your own teeth on screen</li>
+          </ul>
+        </article>
+        <article class="step">
+          <span class="when">Minutes 15 to 45</span>
+          <h3>Check and clean</h3>
+          <p>A thorough exam and a gentle polish. Raise a hand any time and everything stops, no questions asked.</p>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Photos of anything we find</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Headphones and blankets ready</li>
+          </ul>
+        </article>
+        <article class="step">
+          <span class="when">Minutes 45 to 60</span>
+          <h3>Your written plan</h3>
+          <p>You leave with options, exact prices and honest timelines on one page. Decide at home, not in the chair.</p>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Prices fixed for 90 days</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Zero pressure to book more</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="results">
+  <div class="wrap">
+    <div class="res-head">
+      <div>
+        <span class="res-eyebrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.9 6.8 4.2 10.1 11 11-6.8.9-10.1 4.2-11 11-.9-6.8-4.2-10.1-11-11C7.8 11.1 11.1 7.8 12 1Z"/></svg>Results</span>
+        <h2 data-split>What patients say <span class="serif">after</span> a visit</h2>
+      </div>
+      <p class="lead">We keep an eye on the unglamorous numbers too, waiting time and punctuality included, because calm starts before the chair.</p>
+    </div>
+    <div class="res-grid">
+      <article class="res-card res-rating">
+        <div class="top">
+          <span class="res-stars" aria-label="Five stars">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+          </span>
+          <span class="res-pill">Google verified</span>
+        </div>
+        <div class="big"><span data-count="4.9" data-dec="1" data-dur="1.6">0.0</span></div>
+        <p class="cap">Average rating across 1,240 Google reviews</p>
+        <div class="tear-line">
+          <div class="res-quote">
+            <p>&ldquo;I used to put off check-ups for years. Now I book the next one before I have even left the building.&rdquo;</p>
+            <small>Maya R. &middot; patient since 2021</small>
+          </div>
+        </div>
+      </article>
+      <article class="res-card res-ontime">
+        <span class="res-pill">On-time rate</span>
+        <h3>Seen on time</h3>
+        <div class="donut" aria-hidden="true">
+          <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="54"/></svg>
+          <b>96%</b>
+        </div>
+        <div class="dash"></div>
+        <p class="cap">Appointments starting within five minutes of the time on the booking.</p>
+      </article>
+      <article class="res-card res-smiles">
+        <span class="slot" aria-hidden="true"></span>
+        <div class="big"><span data-count="12480" data-dur="1.8" data-delay="0.08">0</span></div>
+        <p class="cap">Smiles looked after since we opened our doors in 2019</p>
+        <div class="res-teeth" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#FFFFFF" stroke="#10232E" stroke-width="2.2"/><circle cx="18" cy="19" r="2" fill="#10232E"/><circle cx="30" cy="19" r="2" fill="#10232E"/><path d="M18.5 25.5c1.8 2 5.2 2 7 0" fill="none" stroke="#10232E" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 48 48"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#F5E6B6" stroke="#10232E" stroke-width="2.2"/><path d="M15.5 19.5c1.2-1.4 3.8-1.4 5 0M27.5 19.5c1.2-1.4 3.8-1.4 5 0" fill="none" stroke="#10232E" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="26" r="2.6" fill="none" stroke="#10232E" stroke-width="2.2"/></svg>
+          <svg viewBox="0 0 48 48"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#F4DDD3" stroke="#10232E" stroke-width="2.2"/><circle cx="18" cy="19" r="2" fill="#10232E"/><path d="M27.5 19.5c1.2-1.4 3.8-1.4 5 0" fill="none" stroke="#10232E" stroke-width="2.2" stroke-linecap="round"/><path d="M18.5 26.5c1.8-1.6 5.2-1.6 7 0" fill="none" stroke="#10232E" stroke-width="2.2" stroke-linecap="round"/><circle cx="14.5" cy="24" r="2.4" fill="#E0806A" opacity=".65"/><circle cx="33.5" cy="24" r="2.4" fill="#E0806A" opacity=".65"/></svg>
+          <svg viewBox="0 0 48 48"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#B8E2F6" stroke="#10232E" stroke-width="2.2"/><circle cx="18" cy="19" r="2" fill="#10232E"/><circle cx="30" cy="19" r="2" fill="#10232E"/><path d="M18 24.5h12v3.5a6 6 0 0 1-12 0z" fill="#10232E"/></svg>
+        </div>
+      </article>
+      <article class="res-card res-wait">
+        <div class="wait-copy">
+          <span class="res-pill">Lounge</span>
+          <div class="big"><span data-count="7" data-dur="2.2" data-delay="0.15">0</span> min</div>
+          <p class="cap">Average wait from front door to chair, and still falling</p>
+        </div>
+        <div class="wait-divider" aria-hidden="true"></div>
+        <div class="wait-chart">
+          <div class="bars" aria-hidden="true">
+            <i style="height:100%"></i><i style="height:94%"></i><i style="height:90%"></i><i style="height:84%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:68%"></i><i style="height:62%"></i><i style="height:56%"></i><i style="height:50%"></i><i style="height:44%"></i><i style="height:30%"></i>
+          </div>
+          <div class="bars-labels"><span>Jan</span><span>Dec</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DENTISTS ============ -->
+<section class="dentists" id="dentists">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Dentists</span>
+      <h2 data-split>Four dentists who will <span class="serif">know your</span> name</h2>
+      <p class="lead">You will see the same familiar dentist at every visit, so your history, preferences and plan stay with one person.</p>
+    </div>
+    <div class="floss-stage" id="flossStage">
+      <svg class="floss-ribbon" id="flossRibbon" viewBox="0 0 1600 170" aria-hidden="true" focusable="false">
+        <path class="edge" pathLength="1" d="M-50 92 C170 34 330 132 555 84 C760 40 930 34 1125 82 C1285 121 1360 104 1415 82"/>
+        <path class="base" pathLength="1" d="M-50 92 C170 34 330 132 555 84 C760 40 930 34 1125 82 C1285 121 1360 104 1415 82"/>
+        <path class="line-coral" pathLength="1" d="M-50 92 C170 34 330 132 555 84 C760 40 930 34 1125 82 C1285 121 1360 104 1415 82"/>
+        <path class="line-blue" pathLength="1" d="M-50 92 C170 34 330 132 555 84 C760 40 930 34 1125 82 C1285 121 1360 104 1415 82"/>
+      </svg>
+      <div class="floss-box" id="flossBox" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#fff" transform="translate(4.5,2) scale(.82)"/></svg>
+        <small>floss</small>
+      </div>
+      <div class="badges" id="badges">
+        <div class="badge-unit" style="--tilt:-1.6deg;--head:#0B4F6E;--lang:#DCEFF9">
+          <span class="strap" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
+          <div class="badge-swing"><article class="badge">
+            <div class="head"><span class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#fff" transform="translate(4.5,2) scale(.82)"/></svg>Odonto</span><span class="role">FOUNDER</span></div>
+            <div class="photo round-top"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80" alt="Dr. Ana Wijaya" style="object-position:47% 0"><span class="holo" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
+            <div class="who-b"><h3>Dr. Ana Wijaya</h3><p class="spec">General &amp; cosmetic dentistry</p>
+            <div class="langs"><span>English</span><span>Spanish</span></div></div>
+            <div class="idrow"><span class="qr" aria-hidden="true"></span><code><span>ID</span>MB-0001</code></div>
+          </article></div>
+        </div>
+        <div class="badge-unit" style="--tilt:1.4deg;--head:#6B4FA1;--lang:#E7DEF7">
+          <span class="strap" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
+          <div class="badge-swing"><article class="badge">
+            <div class="head"><span class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#fff" transform="translate(4.5,2) scale(.82)"/></svg>Odonto</span><span class="role">SPECIALIST</span></div>
+            <div class="photo arch"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=80" alt="Dr. Bimo Prasetyo" style="object-position:52% 0"><span class="holo" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
+            <div class="who-b"><h3>Dr. Bimo Prasetyo</h3><p class="spec">Implants &amp; oral surgery</p>
+            <div class="langs"><span>English</span><span>French</span></div></div>
+            <div class="idrow"><span class="qr" aria-hidden="true"></span><code><span>ID</span>MB-0007</code></div>
+          </article></div>
+        </div>
+        <div class="badge-unit" style="--tilt:-1.3deg;--head:#A8741F;--lang:#F7EBC8">
+          <span class="strap" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
+          <div class="badge-swing"><article class="badge">
+            <div class="head"><span class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#fff" transform="translate(4.5,2) scale(.82)"/></svg>Odonto</span><span class="role">ORTHODONTIST</span></div>
+            <div class="photo plain"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=900&q=80" alt="Dr. Clara Hartono" style="object-position:45% 0"><span class="holo" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
+            <div class="who-b"><h3>Dr. Clara Hartono</h3><p class="spec">Clear aligners &amp; braces</p>
+            <div class="langs"><span>English</span><span>Japanese</span></div></div>
+            <div class="idrow"><span class="qr" aria-hidden="true"></span><code><span>ID</span>MB-0012</code></div>
+          </article></div>
+        </div>
+        <div class="badge-unit" style="--tilt:1.7deg;--head:#B4552F;--lang:#F9E2D5">
+          <span class="strap" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
+          <div class="badge-swing"><article class="badge">
+            <div class="head"><span class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#fff" transform="translate(4.5,2) scale(.82)"/></svg>Odonto</span><span class="role">KIDS CARE</span></div>
+            <div class="photo arch"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80" alt="Dr. Dimas Rahardjo" style="object-position:46% 0"><span class="holo" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
+            <div class="who-b"><h3>Dr. Dimas Rahardjo</h3><p class="spec">Children &amp; anxious patients</p>
+            <div class="langs"><span>English</span><span>Indonesian</span><span>Arabic</span></div></div>
+            <div class="idrow"><span class="qr" aria-hidden="true"></span><code><span>ID</span>MB-0018</code></div>
+          </article></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews">
+  <div class="wrap rev-grid">
+    <div class="rev-left">
+      <span class="eyebrow">Reviews</span>
+      <h2 data-split>Patients who stopped <span class="serif">dreading</span> the dentist</h2>
+      <div class="score">4.9</div>
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="lead">1,240 reviews on Google, answered personally by Ana, the good and the grumpy alike.</p>
+      <a class="btn btn-dark" href="#booking">Book your first visit<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></span></a>
+    </div>
+    <div class="rev-cols">
+      <div class="rev-col" id="revColA"></div>
+      <div class="rev-col" id="revColB"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEMBERSHIP ============ -->
+<section class="membership" id="membership">
+  <div class="wrap">
+    <div class="membership-head">
+      <div>
+        <span class="eyebrow">Membership</span>
+        <h2 data-split>Simple plans for<br><span class="serif">steady smiles</span></h2>
+        <p class="lead">Pick the rhythm that suits your household, with the price agreed before treatment begins.</p>
+      </div>
+      <div class="membership-controls">
+        <span class="toggle" id="billingToggle" role="group" aria-label="Billing period">
+          <span class="toggle-thumb" aria-hidden="true"></span>
+          <button class="on" id="billMonthly" aria-pressed="true">Monthly</button>
+          <button id="billYearly" aria-pressed="false">Yearly</button>
+        </span>
+        <span class="toggle-note">2 months free yearly</span>
+      </div>
+    </div>
+    <div class="receipts">
+      <article class="receipt">
+        <div class="receipt-roll" aria-hidden="true"></div>
+        <div class="receipt-paper">
+          <div class="receipt-head"><span class="receipt-brand"><span class="tooth-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#fff" transform="translate(4.5,2) scale(.82)"/></svg></span>ODONTO DENTAL</span><span class="receipt-no">NO. 0001</span></div><div class="receipt-rule"></div>
+          <div class="receipt-meta"><span>Plan receipt</span><span>Cash &middot; Card &middot; Insurance</span></div>
+          <div class="plan-row"><h3 class="plan">Pay as you go</h3></div>
+          <p class="plan-desc">For occasional visits, with clear prices before treatment begins.</p>
+          <div class="amount">$<span data-price data-monthly="0" data-yearly="0">0</span><small data-unit>per month</small></div>
+          <ul class="receipt-details"><li><span>Written plan and price</span><i></i><b>Free</b></li><li><span>Same-week booking</span><i></i><b>Yes</b></li><li><span>Brushing coach</span><i></i><b>1 session</b></li></ul>
+          <div class="total"><span>Total</span><b>Pay per visit</b></div>
+          <a class="btn btn-light" href="#booking">Book a visit<span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+          <div class="receipt-thanks"><p class="thanks">Thank you for smiling</p><svg class="receipt-mascot" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 7c-7.2 0-12.5 5.2-12.5 13.2 0 5.2 2.1 8.4 3.1 13.4 1 5.1 1.7 11.4 3.1 16.6 1 3.7 5.7 4.1 7.4.7 1.8-3.8 2.8-10 6.4-10s4.6 6.2 6.4 10c1.7 3.4 6.4 3 7.4-.7 1.4-5.2 2.1-11.5 3.1-16.6 1-5 3.1-8.2 3.1-13.4C45.5 12.2 40.2 7 33 7c-4.5 0-5.9 2.1-9.8 2.1S22.5 7 18 7Z" fill="var(--mint2)" stroke="var(--deep)" stroke-width="2.6" transform="translate(2.5,-2) scale(1.15)"/><circle cx="25" cy="28" r="2.2" fill="#10232E"/><path d="M36 28q3.2-3.2 6.4 0M26 37q6 5 12 0" stroke="#10232E" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        </div>
+      </article>
+      <article class="receipt mid">
+        <div class="receipt-roll" aria-hidden="true"></div>
+        <div class="receipt-paper">
+          <div class="receipt-head"><span class="receipt-brand"><span class="tooth-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#fff" transform="translate(4.5,2) scale(.82)"/></svg></span>ODONTO DENTAL</span><span class="receipt-no">NO. 0002</span></div><div class="receipt-rule"></div>
+          <div class="receipt-meta"><span>Plan receipt</span><span id="billedNote">Billed monthly</span></div>
+          <div class="plan-row"><h3 class="plan">Smile Club</h3><span class="most"><span class="spark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.9 6.8 4.2 10.1 11 11-6.8.9-10.1 4.2-11 11-.9-6.8-4.2-10.1-11-11C7.8 11.1 11.1 7.8 12 1Z"/></svg></span>MOST CHOSEN</span></div>
+          <p class="plan-desc">Routine care for one person, plus member savings all year.</p>
+          <div class="amount">$<span data-price data-monthly="29" data-yearly="290">29</span><small data-unit>per month</small></div>
+          <ul class="receipt-details"><li><span>Check-ups and cleans</span><i></i><b>2 / year</b></li><li><span>X-rays and 3D scans</span><i></i><b>Included</b></li><li><span>Other treatments</span><i></i><b>&minus;15%</b></li><li><span>Emergency slots</span><i></i><b>Priority</b></li></ul>
+          <div class="total"><span>You save</span><b>approx $310 / year</b></div>
+          <a class="btn btn-dark" href="#booking">Join the club<span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+          <div class="receipt-thanks"><p class="thanks">Thank you for smiling</p><svg class="receipt-mascot" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 7c-7.2 0-12.5 5.2-12.5 13.2 0 5.2 2.1 8.4 3.1 13.4 1 5.1 1.7 11.4 3.1 16.6 1 3.7 5.7 4.1 7.4.7 1.8-3.8 2.8-10 6.4-10s4.6 6.2 6.4 10c1.7 3.4 6.4 3 7.4-.7 1.4-5.2 2.1-11.5 3.1-16.6 1-5 3.1-8.2 3.1-13.4C45.5 12.2 40.2 7 33 7c-4.5 0-5.9 2.1-9.8 2.1S22.5 7 18 7Z" fill="var(--mint2)" stroke="var(--deep)" stroke-width="2.6" transform="translate(2.5,-2) scale(1.15)"/><path d="M0 3C-4-2.4-10.5 1.2 0 8.5 10.5 1.2 4-2.4 0 3Z" fill="var(--coral)" transform="translate(24.5,23) scale(.78)"/><path d="M0 3C-4-2.4-10.5 1.2 0 8.5 10.5 1.2 4-2.4 0 3Z" fill="var(--coral)" transform="translate(39.5,23) scale(.78)"/><path d="M26 38q6 5 12 0" stroke="#10232E" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        </div>
+      </article>
+      <article class="receipt">
+        <div class="receipt-roll" aria-hidden="true"></div>
+        <div class="receipt-paper">
+          <div class="receipt-head"><span class="receipt-brand"><span class="tooth-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 6c-5 0-9 4-9 10 0 4 1.6 6.4 2.4 10 .8 3.8 1.2 8.6 2.2 12.4.7 2.7 4.2 3 5.4.5 1.3-2.8 2.1-7.4 4.6-7.4s3.3 4.6 4.6 7.4c1.2 2.5 4.7 2.2 5.4-.5 1-3.8 1.4-8.6 2.2-12.4.8-3.6 2.4-6 2.4-10 0-6-4-10-9-10-3.4 0-4.4 1.6-7.6 1.6S17.4 6 14 6Z" fill="#fff" transform="translate(4.5,2) scale(.82)"/></svg></span>ODONTO DENTAL</span><span class="receipt-no">NO. 0003</span></div><div class="receipt-rule"></div>
+          <div class="receipt-meta"><span>Plan receipt</span><span>Up to 5 people</span></div>
+          <div class="plan-row"><h3 class="plan">Family</h3></div>
+          <p class="plan-desc">One plan that keeps the whole household covered.</p>
+          <div class="amount">$<span data-price data-monthly="79" data-yearly="790">79</span><small data-unit>per month</small></div>
+          <ul class="receipt-details"><li><span>Everything in Club</span><i></i><b>All 5</b></li><li><span>Kids under 5</span><i></i><b>Free</b></li><li><span>Aligners and whitening</span><i></i><b>&minus;20%</b></li><li><span>Fluoride and sealants</span><i></i><b>Included</b></li></ul>
+          <div class="total"><span>You save</span><b>approx $980 / year</b></div>
+          <a class="btn btn-light" href="#booking">Cover the family<span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+          <div class="receipt-thanks"><p class="thanks">Thank you for smiling</p><svg class="receipt-mascot" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 7c-7.2 0-12.5 5.2-12.5 13.2 0 5.2 2.1 8.4 3.1 13.4 1 5.1 1.7 11.4 3.1 16.6 1 3.7 5.7 4.1 7.4.7 1.8-3.8 2.8-10 6.4-10s4.6 6.2 6.4 10c1.7 3.4 6.4 3 7.4-.7 1.4-5.2 2.1-11.5 3.1-16.6 1-5 3.1-8.2 3.1-13.4C45.5 12.2 40.2 7 33 7c-4.5 0-5.9 2.1-9.8 2.1S22.5 7 18 7Z" fill="var(--mint2)" stroke="var(--deep)" stroke-width="2.6" transform="translate(2.5,-2) scale(1.15)"/><path d="M20 29q4-5 8 0M36 29q4-5 8 0" stroke="#10232E" stroke-width="2.4" stroke-linecap="round"/><path d="M25 36q7 6 14 0-1.4 7.4-7 7.4T25 36Z" fill="#10232E"/><path d="M28.5 41.6q3.5 2 7 0" stroke="var(--coral)" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow">FAQ</span>
+      <h2 data-split style="margin:16px 0 18px">Questions, <span class="serif">answered</span></h2>
+      <p class="lead">The things people ask before a first visit. Anything else, message us and a human replies.</p>
+      <div class="contact-card" data-reveal>
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80" alt="Dr. Ana Wijaya">
+        <div><b>Still unsure? Ask Ana</b><p>Replies within the hour, Mon to Sat.</p></div>
+        <a class="btn btn-dark" href="#booking">Ask<span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M9 6h9v9"/></svg></span></a>
+      </div>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">Will it hurt?<span class="ic">+</span></button>
+        <div class="faq-a"><p>Most visits are completely painless. When numbing is needed we use a warming gel first so you barely feel the injection, and you can stop us at any moment by raising a hand.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">How much will it cost, exactly?<span class="ic">+</span></button>
+        <div class="faq-a"><p>You get a written plan with exact prices before any treatment, and those prices hold for 90 days. If something unexpected appears mid-treatment, we stop and agree the new cost with you first.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">I have not seen a dentist in years. Is that a problem?<span class="ic">+</span></button>
+        <div class="faq-a"><p>Not at all, and you will not get a lecture. About a third of our new patients are returning after a long break. We start gently, prioritise what matters, and spread the rest over time.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Do you accept insurance?<span class="ic">+</span></button>
+        <div class="faq-a"><p>We work with most major plans and file the paperwork for you. No insurance? The Mint Club membership usually works out cheaper than paying per visit.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Can I bring my child to my appointment?<span class="ic">+</span></button>
+        <div class="faq-a"><p>Yes. There is a small play corner in sight of the chair, and kids are welcome to watch a parent's check-up first. It makes their own first visit much easier.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMERGENCIES ============ -->
+<section class="emerg" id="emergencies">
+  <div class="emerg-box" data-reveal>
+    <div class="emerg-copy">
+      <h2>Toothache tonight?<br>We keep morning slots open.</h2>
+      <div class="phone-row">
+        <span class="phone-icon" aria-hidden="true">
+          <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 5.4c.7-.7 1.8-.8 2.6-.2l2.2 1.7c.8.6 1 1.7.5 2.6l-1.2 2.1a15.8 15.8 0 0 0 6.1 6.1l2.1-1.2c.9-.5 2-.3 2.6.5l1.7 2.2c.6.8.5 1.9-.2 2.6l-1.4 1.4c-.7.7-1.7 1-2.7.8C13.6 22.6 7.4 16.4 6 9.5c-.2-1 .1-2 .8-2.7l1.4-1.4Z" fill="currentColor" stroke="none"/><path d="M20.5 4.5a7.5 7.5 0 0 1 7 7M20.5 8.6a3.6 3.6 0 0 1 3 3.4"/></svg>
+        </span>
+        <a class="phone-big" href="tel:+15550192299">(555) 019-2299</a>
+      </div>
+      <a class="btn btn-white emerg-call" href="tel:+15550192299">Call now<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="emerg-cards">
+      <div class="emerg-card"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><div><b>Broken or chipped tooth</b><p>Seen within 2 hours</p></div></div>
+      <div class="emerg-card"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><div><b>Swelling or sharp pain</b><p>Same-day relief plan</p></div></div>
+      <div class="emerg-card"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><div><b>Lost crown or filling</b><p>Temporary fix on the spot</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="book-grid">
+      <article class="studio-card" data-reveal>
+        <div class="book-photo"><img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=80" alt="The Odonto studio treatment room"></div>
+        <div class="studio-copy">
+          <h2>A check-up, then a cup of tea.</h2>
+          <dl class="defs">
+            <div><dt>Studio</dt><dd>14 Garden Lane, Suite 2<br>Just off the market square</dd></div>
+            <div><dt>Open</dt><dd>Mon&ndash;Fri 8:00&ndash;20:00<br>Saturday 9:00&ndash;15:00</dd></div>
+            <div><dt>Call</dt><dd><a href="tel:+15550192299">(555) 019-2299</a></dd></div>
+            <div><dt>Parking</dt><dd>Free right outside<br>Step-free entrance</dd></div>
+          </dl>
+        </div>
+      </article>
+      <div class="book-card" data-reveal id="bookCard">
+        <h3>Pick a time that suits you</h3>
+        <p class="pick-label">Day</p>
+        <div class="days" id="days"></div>
+        <p class="pick-label">Time</p>
+        <div class="times" id="times"></div>
+        <div class="summary">
+          <strong id="summaryText">Pick a day and a time</strong>
+          <p>We confirm by text within the hour.</p>
+        </div>
+        <a class="btn request-btn is-inactive" id="requestBtn" aria-disabled="true">Request this slot<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA + FOOTER ============ -->
+<section class="cta">
+  <div class="cta-box">
+    <div class="cta-top">
+      <div class="cta-copy">
+        <h2 data-split>Whenever your<br><span class="serif">smile</span> is ready.</h2>
+        <a class="btn btn-white" href="#booking">Book a visit<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="mascot-stage" id="mascotStage" aria-hidden="true">
+        <div class="tooth-entry" id="toothEntry">
+          <div class="tooth-sway">
+            <svg class="big-tooth" viewBox="0 0 260 280" fill="none" aria-hidden="true">
+              <defs>
+                <clipPath id="toothClip"><path d="M72 34C48 34 30 55 32 86c1.8 27 11.4 43.4 17.4 72.4C54.6 184 58 214 67.4 235c6.6 14.8 24.4 14.4 32.2-.6 7.6-14.6 12-37.4 30.4-37.4s22.8 22.8 30.4 37.4c7.8 15 25.6 15.4 32.2.6C202 214 205.4 184 210.6 158.4 216.6 129.4 226.2 113 228 86c2-31-16-52-40-52-17 0-28.4 11-58 11S89 34 72 34Z"/></clipPath>
+                <pattern id="toothStripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="9" height="9" fill="transparent"/><rect width="3.4" height="9" fill="#9DB8C6"/>
+                </pattern>
+              </defs>
+              <path d="M72 34C48 34 30 55 32 86c1.8 27 11.4 43.4 17.4 72.4C54.6 184 58 214 67.4 235c6.6 14.8 24.4 14.4 32.2-.6 7.6-14.6 12-37.4 30.4-37.4s22.8 22.8 30.4 37.4c7.8 15 25.6 15.4 32.2.6C202 214 205.4 184 210.6 158.4 216.6 129.4 226.2 113 228 86c2-31-16-52-40-52-17 0-28.4 11-58 11S89 34 72 34Z" fill="#FFFFFF"/>
+              <g clip-path="url(#toothClip)">
+                <rect x="130" y="20" width="115" height="240" fill="url(#toothStripes)" opacity=".5"/>
+                <ellipse cx="76" cy="66" rx="34" ry="17" fill="#B8E2F6" opacity=".85" transform="rotate(-24 76 66)"/>
+              </g>
+              <path d="M72 34C48 34 30 55 32 86c1.8 27 11.4 43.4 17.4 72.4C54.6 184 58 214 67.4 235c6.6 14.8 24.4 14.4 32.2-.6 7.6-14.6 12-37.4 30.4-37.4s22.8 22.8 30.4 37.4c7.8 15 25.6 15.4 32.2.6C202 214 205.4 184 210.6 158.4 216.6 129.4 226.2 113 228 86c2-31-16-52-40-52-17 0-28.4 11-58 11S89 34 72 34Z" fill="none" stroke="#10232E" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="63" cy="140" r="15" fill="#F2A593"/>
+              <circle cx="197" cy="140" r="15" fill="#F2A593"/>
+              <g class="eyes-open">
+                <circle cx="97" cy="114" r="10.5" fill="#10232E"/><circle cx="100.5" cy="110" r="3.4" fill="#fff"/>
+                <circle cx="163" cy="114" r="10.5" fill="#10232E"/><circle cx="166.5" cy="110" r="3.4" fill="#fff"/>
+              </g>
+              <g class="eyes-closed" stroke="#10232E" stroke-width="5.5" stroke-linecap="round" fill="none">
+                <path d="M85 112q12 11 24 0"/><path d="M151 112q12 11 24 0"/>
+              </g>
+              <path d="M95 142q35 40 70 0q-35 17-70 0Z" fill="#E8764A" stroke="#10232E" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M112 161q18 10 36 0q-7 11-18 11t-18-11Z" fill="#F6A48B"/>
+              <path d="M232 8c1.6 11.4 6.6 16.4 18 18-11.4 1.6-16.4 6.6-18 18-1.6-11.4-6.6-16.4-18-18 11.4-1.6 16.4-6.6 18-18Z" fill="#F5C542" stroke="#10232E" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="badge-cell">
+        <div class="badge-circle" aria-hidden="true">
+          <svg viewBox="0 0 142 142" fill="none">
+            <defs><path id="circ" d="M71 15a56 56 0 1 1 0 112 56 56 0 1 1 0-112"/></defs>
+            <circle cx="71" cy="71" r="37" fill="var(--mint)"/>
+            <g class="spin"><text font-family="Manrope,sans-serif" font-size="15.5" font-weight="800" letter-spacing="4.6" fill="var(--on-teal)"><textPath href="#circ" textLength="350" lengthAdjust="spacingAndGlyphs">BOOK &#183; SMILE &#183; REPEAT &#183;</textPath></text></g>
+            <path d="M57 47c-7 0-12 5.4-12 12.2 0 4.6 2.1 7.4 3.1 11.6 1 4.4 1.6 10 2.9 14.4 1 3.3 5.5 3.6 7.1.7 1.8-3.4 2.8-8.8 6-8.8s4.2 5.4 6 8.8c1.6 2.9 6.1 2.6 7.1-.7 1.3-4.4 1.9-10 2.9-14.4 1-4.2 3.1-7 3.1-11.6C83 52.4 78 47 71 47c-3.1 0-4.1 1.5-7.8 1.5S60.1 47 57 47Z" fill="var(--deep)" transform="translate(7,8)"/>
+          </svg>
+        </div>
+      </div>
+      <div><h4>Treatments</h4><ul><li><a href="#treatments">Check-ups</a></li><li><a href="#treatments">Whitening</a></li><li><a href="#treatments">Aligners</a></li></ul></div>
+      <div><h4>Clinic</h4><ul><li><a href="#dentists">Dentists</a></li><li><a href="#first-visit">First visit</a></li><li><a href="#booking">Book</a></li></ul></div>
+      <div><h4>Patients</h4><ul><li><a href="#membership">Membership</a></li><li><a href="#faq">FAQ</a></li><li><a href="#emergencies">Emergencies</a></li></ul></div>
+    </footer>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Odonto Dental Studio</span>
+      <nav><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Accessibility</a></nav>
+    </div>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function(){
+"use strict";
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $  = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+
+/* ---------- theme switcher ---------- */
+const themeBtn=$("#themeBtn"), themeMenu=$("#themeMenu");
+themeBtn.addEventListener("click",e=>{
+  e.stopPropagation();
+  const open=themeMenu.classList.toggle("open");
+  themeBtn.setAttribute("aria-expanded",open);
+});
+document.addEventListener("click",e=>{
+  if(!themeMenu.contains(e.target)){themeMenu.classList.remove("open");themeBtn.setAttribute("aria-expanded","false");}
+});
+$$("[data-set-theme]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.documentElement.dataset.theme=btn.dataset.setTheme;
+  $$("[data-set-theme]").forEach(b=>b.setAttribute("aria-checked",b===btn?"true":"false"));
+  themeMenu.classList.remove("open");themeBtn.setAttribute("aria-expanded","false");
+}));
+
+/* ---------- navbar: hide scrolling down, return scrolling up ---------- */
+(function(){
+  const nav=document.querySelector(".nav"); if(!nav) return;
+  let lastY=window.scrollY, ticking=false;
+  const show=()=>nav.classList.remove("nav-hidden");
+  const update=()=>{
+    ticking=false;
+    const y=window.scrollY, dy=y-lastY;
+    if(y<=90 || themeMenu.classList.contains("open")) show();
+    else if(dy>6 && y>150){
+      nav.classList.add("nav-hidden");
+      themeMenu.classList.remove("open"); themeBtn.setAttribute("aria-expanded","false");
+    }
+    else if(dy<-4) show();
+    if(Math.abs(dy)>2) lastY=y;
+  };
+  window.addEventListener("scroll",()=>{
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  },{passive:true});
+  nav.addEventListener("focusin",show);
+})();
+
+/* ---------- marquee content (duplicated for the loop) ---------- */
+const spark='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.9 6.8 4.2 10.1 11 11-6.8.9-10.1 4.2-11 11-.9-6.8-4.2-10.1-11-11C7.8 11.1 11.1 7.8 12 1Z"/></svg>';
+const items=["Most insurance plans accepted","HSA & FSA cards welcome","0% instalments available","Evening & Saturday hours","Sedation on request","Step-free access","Prices agreed in writing"];
+$("#marqueeTrack").innerHTML=[...items,...items].map(t=>`<span>${t}</span>${spark}`).join("");
+
+/* ---------- shade guide swatches ---------- */
+const shades=["#8A5A33","#96683C","#A27647","#AE8552","#B9965F","#C4A76E","#CDB57E","#D8C48F","#E3D3A4","#EDE0BC","#F5ECD2","#FCF8EC"];
+$("#shadeRow").innerHTML=shades.map(c=>`<span class="sw" style="background:${c}"></span>`).join("");
+
+/* ---------- before / after slider ---------- */
+const ba=$("#ba"), baRange=$("#baRange");
+baRange.addEventListener("input",()=>ba.style.setProperty("--pos",baRange.value+"%"));
+
+/* ---------- who-we-treat accordion: hover on fine pointers, tap/click/focus fallback ---------- */
+const accItems=$$("#acc .acc-item");
+const hoverFine=window.matchMedia("(hover:hover) and (pointer:fine)");
+function setAccActive(item){
+  if(item.classList.contains("active"))return;
+  accItems.forEach(i=>{i.classList.remove("active");i.setAttribute("aria-expanded","false");});
+  item.classList.add("active");item.setAttribute("aria-expanded","true");
+}
+accItems.forEach(item=>{
+  item.addEventListener("click",()=>setAccActive(item));
+  item.addEventListener("focus",()=>setAccActive(item));
+  item.addEventListener("pointerenter",e=>{
+    if(!hoverFine.matches||e.pointerType!=="mouse")return;
+    setAccActive(item);
+  });
+});
+
+/* ---------- reviews (own copy) ---------- */
+const reviews=[
+ {t:"I had avoided dentists for six years. Ana never once made me feel judged, and the written plan meant no surprise bill.",n:"Maya R.",w:"Check-up & clean",c:"#F5E6B6",d:false},
+ {t:"Booked at lunch, seen at five, home by six with a plan I actually understood. This is how it should work.",n:"Daniel K.",w:"First visit",c:"#B8E2F6",d:true},
+ {t:"The whitening result looks like my teeth on their best day, not like a filter. Exactly what I asked for.",n:"Sinta P.",w:"Whitening",c:"#F4DDD3",d:false},
+ {t:"My daughter asks when her next visit is. I did not know that was possible.",n:"Rudi H.",w:"Kids' visit",c:"#DCDFF8",d:true},
+ {t:"Chipped a molar on a Sunday, seen Monday morning, price agreed on the phone. Zero drama.",n:"Elena V.",w:"Emergency",c:"#DFF2E4",d:false},
+ {t:"Aligners, month four. Fifteen-minute check-ins, trays always ready, smile visibly straighter in photos.",n:"Joshua T.",w:"Clear aligners",c:"#F7EBC8",d:true},
+ {t:"Headphones, a blanket, and a hand signal that actually stops everything. My anxiety finally has a dentist.",n:"Priya N.",w:"Anxious patient care",c:"#E0F2FB",d:false},
+ {t:"Membership paid for itself by the second clean. The receipt-style pricing is weirdly reassuring.",n:"Tom W.",w:"Mint Club member",c:"#F9E4DA",d:true}
+];
+const card=r=>`<article class="rev-card${r.d?" dark":""}"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>${r.t}</p><div class="rev-who"><span class="ini" style="background:${r.c}">${r.n[0]}</span><div><b>${r.n}</b><small>${r.w}</small></div></div></article>`;
+$("#revColA").innerHTML=reviews.filter((_,i)=>i%2===0).map(card).join("");
+$("#revColB").innerHTML=reviews.filter((_,i)=>i%2===1).map(card).join("");
+
+/* ---------- membership toggle: sliding pill, fast price tween ---------- */
+const mBtn=$("#billMonthly"), yBtn=$("#billYearly"), billingToggle=$("#billingToggle");
+const priceEls=$$("[data-price]"), unitEls=$$("[data-unit]"), billedNote=$("#billedNote");
+let billingYearly=false, priceFrame=0;
+priceEls.forEach(el=>{ el.dataset.current=el.textContent; });
+function setBilling(yearly){
+  if(yearly===billingYearly) return;
+  billingYearly=yearly;
+  billingToggle.classList.toggle("yearly",yearly);
+  mBtn.classList.toggle("on",!yearly); yBtn.classList.toggle("on",yearly);
+  mBtn.setAttribute("aria-pressed",String(!yearly)); yBtn.setAttribute("aria-pressed",String(yearly));
+  unitEls.forEach(el=>{ el.textContent=yearly?"per year":"per month"; });
+  if(billedNote) billedNote.textContent=yearly?"Billed yearly":"Billed monthly";
+  cancelAnimationFrame(priceFrame);
+  const targets=priceEls.map(el=>parseFloat(yearly?el.dataset.yearly:el.dataset.monthly));
+  if(reduced){
+    priceEls.forEach((el,i)=>{ el.textContent=String(targets[i]); el.dataset.current=String(targets[i]); });
+    return;
+  }
+  const starts=priceEls.map(el=>parseFloat(el.dataset.current||el.textContent)||0);
+  const t0=performance.now(), dur=420;
+  $$(".receipt .amount").forEach(el=>{
+    if(el.animate) el.animate(
+      [{transform:"translateY(5px)",opacity:.55},{transform:"translateY(0)",opacity:1}],
+      {duration:380,easing:"cubic-bezier(.2,.75,.15,1)"});
+  });
+  const step=now=>{
+    const t=Math.min(1,(now-t0)/dur), ease=1-Math.pow(1-t,3);
+    priceEls.forEach((el,i)=>{
+      const v=starts[i]+((targets[i]-starts[i])*ease);
+      el.dataset.current=String(v);
+      el.textContent=String(t===1?targets[i]:Math.round(v));
+    });
+    if(t<1) priceFrame=requestAnimationFrame(step);
+  };
+  priceFrame=requestAnimationFrame(step);
+}
+mBtn.addEventListener("click",()=>setBilling(false));
+yBtn.addEventListener("click",()=>setBilling(true));
+
+/* ---------- FAQ accordion ---------- */
+$$("#faqList .faq-item").forEach(item=>{
+  const q=$(".faq-q",item), a=$(".faq-a",item);
+  const sync=()=>{ a.style.maxHeight = item.classList.contains("open") ? a.scrollHeight+"px" : "0px";
+                  q.setAttribute("aria-expanded",item.classList.contains("open")); };
+  sync();
+  q.addEventListener("click",()=>{
+    const was=item.classList.contains("open");
+    $$("#faqList .faq-item").forEach(i=>{i.classList.remove("open");$(".faq-a",i).style.maxHeight="0px";$(".faq-q",i).setAttribute("aria-expanded","false");});
+    if(!was){item.classList.add("open");sync();}
+  });
+});
+window.addEventListener("resize",()=>$$("#faqList .faq-item.open .faq-a").forEach(a=>a.style.maxHeight=a.scrollHeight+"px"));
+
+/* ---------- booking picker ---------- */
+const dayNames=["Mon","Tue","Wed","Thu","Fri","Sat"];
+const fullDay={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday"};
+const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const daysEl=$("#days"), timesEl=$("#times"), summary=$("#summaryText"), requestBtn=$("#requestBtn");
+let selDay=null, selTime=null;
+function selectionComplete(){ return Boolean(selDay&&selTime); }
+function updateBooking(justCompleted=false){
+  const complete=selectionComplete();
+  summary.textContent=complete ? `${selDay} at ${selTime}` : "Pick a day and a time";
+  requestBtn.classList.toggle("is-active",complete);
+  requestBtn.classList.toggle("is-inactive",!complete);
+  requestBtn.setAttribute("aria-disabled",String(!complete));
+  if(complete){
+    const subject=encodeURIComponent(`Appointment request: ${selDay} at ${selTime}`);
+    requestBtn.href=`mailto:hello@odonto.example?subject=${subject}`;
+  }else{
+    requestBtn.removeAttribute("href");
+  }
+  if(justCompleted) confetti();
+}
+function choose(kind,value,btn,container){
+  const wasComplete=selectionComplete();
+  $$("button",container).forEach(b=>{ b.classList.remove("on"); b.setAttribute("aria-pressed","false"); });
+  btn.classList.add("on");
+  btn.setAttribute("aria-pressed","true");
+  if(kind==="day") selDay=value; else selTime=value;
+  updateBooking(!wasComplete&&selectionComplete());
+}
+(function buildDays(){
+  const today=new Date();
+  today.setHours(12,0,0,0);
+  const monday=new Date(today);
+  /* the coming Monday-to-Saturday week, Sunday skipped */
+  const untilMonday=(8-monday.getDay())%7 || 7;
+  monday.setDate(monday.getDate()+untilMonday);
+  for(let i=0;i<6;i++){
+    const d=new Date(monday);
+    d.setDate(monday.getDate()+i);
+    const btn=document.createElement("button");
+    btn.className="day"; btn.type="button"; btn.setAttribute("aria-pressed","false");
+    btn.innerHTML=`<small>${dayNames[i]}</small><b>${d.getDate()}</b>`;
+    btn.dataset.label=`${fullDay[dayNames[i]]}, ${monthNames[d.getMonth()]} ${d.getDate()}`;
+    btn.setAttribute("aria-label",btn.dataset.label);
+    btn.addEventListener("click",()=>choose("day",btn.dataset.label,btn,daysEl));
+    daysEl.appendChild(btn);
+  }
+})();
+["8:30","10:00","11:30","14:00","16:30","18:30"].forEach(t=>{
+  const btn=document.createElement("button");
+  btn.className="time"; btn.type="button"; btn.textContent=t; btn.setAttribute("aria-pressed","false");
+  btn.addEventListener("click",()=>choose("time",t,btn,timesEl));
+  timesEl.appendChild(btn);
+});
+updateBooking();
+/* small orange and light-blue stars, once when the pair first completes */
+function confetti(){
+  if(reduced) return;
+  const cardEl=$("#bookCard"), btn=$("#requestBtn");
+  const cr=cardEl.getBoundingClientRect(), br=btn.getBoundingClientRect();
+  const cols=["#E8873A","#7FC4E8"];
+  for(let i=0;i<18;i++){
+    const star=document.createElement("span");
+    star.className="confetti";
+    star.innerHTML=`<svg width="${12+Math.random()*10}" height="${12+Math.random()*10}" viewBox="0 0 24 24" fill="${cols[i%cols.length]}"><path d="M12 1c.9 6.8 4.2 10.1 11 11-6.8.9-10.1 4.2-11 11-.9-6.8-4.2-10.1-11-11C7.8 11.1 11.1 7.8 12 1Z"/></svg>`;
+    star.style.left=(br.left-cr.left+br.width*(.42+Math.random()*.58))+"px";
+    star.style.top=(br.top-cr.top+br.height/2)+"px";
+    cardEl.appendChild(star);
+    const dx=(Math.random()-.25)*190, dy=-(45+Math.random()*120),
+      rot=(Math.random()-.5)*260, duration=950+Math.random()*400;
+    if(star.animate){
+      star.animate([
+        {transform:"translate(0,0) rotate(0deg)",opacity:1},
+        {transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`,opacity:0}
+      ],{duration,easing:"cubic-bezier(.2,.75,.15,1)",fill:"forwards"});
+    }
+    setTimeout(()=>star.remove(),duration+60);
+  }
+}
+
+/* ---------- next free slot pill (next weekday morning) ---------- */
+(function(){
+  const d=new Date(); d.setDate(d.getDate()+1);
+  while(d.getDay()===0) d.setDate(d.getDate()+1);
+  $("#nextSlot").textContent=`${dayNames[(d.getDay()+6)%7]} · 9:30`;
+})();
+
+/* ---------- motion ---------- */
+if(reduced || !window.gsap){
+  $$("[data-count]").forEach(el=>{
+    const end=parseFloat(el.dataset.count), dec=parseInt(el.dataset.dec||"0",10);
+    el.textContent = dec? end.toFixed(dec) : Math.round(end).toLocaleString("en-US");
+  });
+  $$("[data-reveal]").forEach(el=>el.style.opacity=1);
+  $$("#bigPara .pw").forEach(el=>el.style.opacity=1);
+  return;
+}
+document.documentElement.classList.add("motion");
+gsap.registerPlugin(ScrollTrigger);
+if(window.SplitText) gsap.registerPlugin(SplitText);
+
+/* Lenis smooth scroll, wired into ScrollTrigger */
+let lenis=null;
+if(window.Lenis){
+  lenis=new Lenis({lerp:.075,smoothWheel:true});
+  lenis.on("scroll",ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+}
+/* anchor links through Lenis */
+$$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
+  const target=$(a.getAttribute("href"));
+  if(!target) return;
+  e.preventDefault();
+  if(lenis) lenis.scrollTo(target,{offset:-14,duration:1.4});
+  else target.scrollIntoView({behavior:"smooth"});
+}));
+
+/* hero headline: words rise one by one */
+function splitWords(el){
+  if(window.SplitText){
+    try{ return new SplitText(el,{type:"words",wordsClass:"wi"}).words; }catch(e){/* fall through */}
+  }
+  const walk=node=>{
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part) return;
+          if(/^\s+$/.test(part)) frag.appendChild(document.createTextNode(" "));
+          else{const s=document.createElement("span");s.className="wi";s.textContent=part;frag.appendChild(s);}
+        });
+        node.replaceChild(frag,n);
+      } else if(n.nodeType===1) walk(n);
+    });
+  };
+  walk(el);
+  return $$(".wi",el);
+}
+const heroWords=splitWords($("#heroTitle"));
+gsap.set(heroWords,{yPercent:115});
+gsap.to(heroWords,{yPercent:0,duration:1.05,ease:"power4.out",stagger:.07,delay:.15});
+
+/* section titles: word rise on enter */
+$$("[data-split]").forEach(h=>{
+  const words=splitWords(h);
+  gsap.set(words,{yPercent:115});
+  gsap.to(words,{yPercent:0,duration:.95,ease:"power4.out",stagger:.05,
+    scrollTrigger:{trigger:h,start:"top 86%"}});
+});
+
+/* generic reveal: fade up */
+$$("[data-reveal]").forEach(el=>{
+  gsap.fromTo(el,{opacity:0,y:44},{opacity:1,y:0,duration:1,ease:"power3.out",
+    scrollTrigger:{trigger:el,start:"top 90%"}});
+});
+
+/* big paragraph: word-by-word scrub */
+(function(){
+  const p=$("#bigPara");
+  const walk=node=>{
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part) return;
+          if(/^\s+$/.test(part)) frag.appendChild(document.createTextNode(" "));
+          else{const s=document.createElement("span");s.className="pw";s.textContent=part;frag.appendChild(s);}
+        });
+        node.replaceChild(frag,n);
+      }
+    });
+  };
+  walk(p);
+  gsap.to($$("#bigPara .pw"),{opacity:1,ease:"none",stagger:.06,
+    scrollTrigger:{trigger:p,start:"top 78%",end:"bottom 42%",scrub:.4}});
+})();
+
+/* toothpaste band: layered ribbon draws itself across the page as you scroll,
+   the tube rides the drawing tip, tilting with the wave and squeezing */
+(function(){
+  const band=$("#pasteBand"); if(!band) return;
+  const lines=$$(".paste-line",band), tube=$("#pasteTube"), body=$("#pasteTubeBody");
+  const path=lines[0], len=path.getTotalLength();
+  lines.forEach(l=>{ l.style.strokeDasharray="1"; l.style.strokeDashoffset="1"; });
+  const state={p:0};
+  const draw=()=>{
+    const p=state.p;
+    lines.forEach(l=>l.style.strokeDashoffset=String(1-p));
+    const at=path.getPointAtLength(len*p);
+    const back=path.getPointAtLength(Math.max(0,len*p-14));
+    const tilt=Math.atan2(at.y-back.y,at.x-back.x)*180/Math.PI;
+    tube.setAttribute("transform",`translate(${at.x.toFixed(1)} ${at.y.toFixed(1)}) rotate(${(tilt-26).toFixed(1)})`);
+  };
+  draw();
+  const tl=gsap.timeline({scrollTrigger:{trigger:band,start:"top 94%",end:"bottom 30%",scrub:.6}});
+  tl.to(state,{p:1,ease:"none",duration:1,onUpdate:draw},0)
+    .fromTo(body,{scaleY:1},{scaleY:.84,transformOrigin:"0% 50%",ease:"sine.inOut",duration:.5,yoyo:true,repeat:1},0);
+})();
+
+/* treatments: pinned horizontal scroll, box sized to fit one screen */
+(function(){
+  const track=$("#treatTrack"), box=$("#treatBox");
+  const dist=()=>Math.max(0,track.scrollWidth-box.clientWidth+40);
+  gsap.to(track,{x:()=>-dist(),ease:"none",
+    scrollTrigger:{
+      trigger:"#treatments",start:"top 8",end:()=>"+="+dist(),
+      pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
+      onUpdate:self=>{
+        $("#treatBar").style.width=(self.progress*100)+"%";
+        $("#treatNow").textContent="0"+Math.min(5,1+Math.floor(self.progress*5));
+      }
+    }});
+})();
+
+/* mascot walks on top of the paste ribbon, leaving the line drawn behind it */
+(function(){
+  const band=$("#mascotBand"), svg=$("#walkerSvg"), walker=$("#walker");
+  const lines=$$(".paste-line",band), path=lines[0], len=path.getTotalLength();
+  lines.forEach(l=>{ l.style.strokeDasharray="1"; l.style.strokeDashoffset="1"; });
+  const state={p:0};
+  const draw=()=>{
+    const p=state.p;
+    lines.forEach(l=>l.style.strokeDashoffset=String(1-p));
+    const at=path.getPointAtLength(len*p);
+    const back=path.getPointAtLength(Math.max(0,len*p-16));
+    const tilt=Math.atan2(at.y-back.y,at.x-back.x)*180/Math.PI;
+    const box=band.getBoundingClientRect(), sbox=svg.getBoundingClientRect();
+    const x=sbox.left-box.left+(at.x/1440)*sbox.width;
+    const y=sbox.top-box.top+(at.y/230)*sbox.height;
+    walker.style.left=x+"px"; walker.style.top=y+"px";
+    walker.style.transform=`translate(-50%,-91%) rotate(${(tilt*.45).toFixed(1)}deg)`;
+  };
+  draw();
+  gsap.to(state,{p:1,ease:"none",onUpdate:draw,
+    scrollTrigger:{trigger:band,start:"top 96%",end:"bottom 26%",scrub:.6,invalidateOnRefresh:true,onRefresh:draw}});
+})();
+
+/* first visit: sticky image swap + ruler fill + active step */
+(function(){
+  const imgs=$$("#firstMedia img"), steps=$$("#steps .step");
+  steps.forEach((step,i)=>{
+    ScrollTrigger.create({
+      trigger:step,start:"top 58%",end:"bottom 58%",
+      onToggle:self=>{
+        if(!self.isActive) return;
+        steps.forEach(s=>s.classList.remove("on")); step.classList.add("on");
+        imgs.forEach((im,j)=>im.classList.toggle("on",j===i));
+      }
+    });
+  });
+  gsap.to("#rulerFill",{height:"100%",ease:"none",
+    scrollTrigger:{trigger:"#steps",start:"top 62%",end:"bottom 62%",scrub:.4}});
+})();
+
+/* results: counters count up on enter, reset on leave, replay on return.
+   96% ring and wait bars are static, cards sit in final position. */
+(function(){
+  const counters=$$("[data-count]").map(el=>{
+    const end=parseFloat(el.dataset.count), dec=parseInt(el.dataset.dec||"0",10);
+    const obj={v:0};
+    const render=()=>{ el.textContent = dec? obj.v.toFixed(dec) : Math.round(obj.v).toLocaleString("en-US"); };
+    render();
+    const tween=gsap.to(obj,{v:end,duration:parseFloat(el.dataset.dur||"1.8"),
+      delay:parseFloat(el.dataset.delay||"0"),ease:"power3.out",paused:true,onUpdate:render});
+    return {tween,reset(){ tween.pause(0); obj.v=0; render(); }};
+  });
+  ScrollTrigger.create({
+    trigger:".res-grid",start:"top 82%",end:"bottom 18%",
+    onEnter:()=>counters.forEach(c=>c.tween.restart()),
+    onEnterBack:()=>counters.forEach(c=>c.tween.restart()),
+    onLeave:()=>counters.forEach(c=>c.reset()),
+    onLeaveBack:()=>counters.forEach(c=>c.reset())
+  });
+})();
+
+
+/* Dentists floss ribbon: drawn by scroll like the toothpaste band above.
+   The layered ribbon grows from the left edge, the floss container rides the
+   drawing tip and settles at the right end; scrolling up undraws it exactly.
+   Each badge fades in as the tip passes its strap point, so a card never
+   hangs from ribbon that has not been drawn yet. Stripes are fixed to the
+   ribbon, the container is rigid, and reduced-motion/no-GSAP never reach
+   here, leaving the full ribbon and container at rest. */
+(function(){
+  const stage=$("#flossStage"), svg=$("#flossRibbon"), box=$("#flossBox"), badges=$("#badges");
+  if(!stage||!svg||!box||!badges) return;
+  const lines=$$("path",svg), path=lines[0], len=path.getTotalLength();
+  const units=$$(".badge-unit",badges);
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const smooth=(a,b,v)=>{ const t=clamp((v-a)/(b-a),0,1); return t*t*(3-2*t); };
+  const state={p:0};
+  let geom=null;
+  lines.forEach(l=>{ l.style.strokeDasharray="1"; l.style.strokeDashoffset="1"; });
+  box.style.right="auto";
+
+  function measure(){
+    const sr=stage.getBoundingClientRect(), vr=svg.getBoundingClientRect(),
+          br=box.getBoundingClientRect(), gr=badges.getBoundingClientRect();
+    const g={
+      svgLeft:vr.left-sr.left, svgTop:vr.top-sr.top,
+      scaleX:vr.width/1600, scaleY:vr.height/170,
+      boxW:br.width, boxH:br.height, thresholds:[]
+    };
+    const pointAt=p=>{
+      const raw=path.getPointAtLength(len*clamp(p,0,1));
+      return {x:g.svgLeft+raw.x*g.scaleX, y:g.svgTop+raw.y*g.scaleY};
+    };
+    g.pointAt=pointAt;
+    const progressAtX=x=>{
+      let lo=0, hi=1;
+      for(let i=0;i<28;i++){ const mid=(lo+hi)/2; (pointAt(mid).x<x)?lo=mid:hi=mid; }
+      return (lo+hi)/2;
+    };
+    const mobile=window.innerWidth<=640;
+    const restLeft=sr.width-br.width-(mobile?0:2);
+    const restTop=mobile?-12:-20;
+    const end=pointAt(1);
+    g.anchorX=br.width*.36;
+    g.restAnchorY=clamp(end.y-restTop,br.height*.34,br.height*.72);
+    /* settle at the drawn end, capped so the container stays on screen
+       where the ribbon path runs past the stage (small and very wide views) */
+    g.capLeft=Math.max(restLeft,Math.min(end.x-g.anchorX,window.innerWidth-sr.left-br.width-12));
+    units.forEach(unit=>{
+      const ur=unit.getBoundingClientRect();
+      const centreX=ur.left-sr.left+ur.width/2;
+      const threshold=progressAtX(centreX);
+      g.thresholds.push(threshold);
+      /* first-row straps stretch up to meet the ribbon wave at their x */
+      const strap=$(".strap",unit), unitTop=ur.top-sr.top;
+      if(ur.top-gr.top<4){
+        const top=Math.min(unitTop-74,pointAt(threshold).y-8);
+        strap.style.top=(top-unitTop)+"px";
+        strap.style.height=((unitTop+2)-top)+"px";
+      }else{
+        strap.style.top=""; strap.style.height="";
+      }
+    });
+    geom=g;
+  }
+
+  function draw(){
+    if(!geom) measure();
+    const p=clamp(state.p,0,1), g=geom;
+    lines.forEach(l=>l.style.strokeDashoffset=String(1-p));
+    const tip=g.pointAt(p), back=g.pointAt(p-14/len);
+    const tangent=Math.atan2(tip.y-back.y,tip.x-back.x)*180/Math.PI;
+    const settle=smooth(.78,1,p);
+    const anchorY=(g.boxH*.71)+((g.restAnchorY-g.boxH*.71)*settle);
+    box.style.left=clamp(tip.x-g.anchorX,-g.boxW-12,g.capLeft)+"px";
+    box.style.top=(tip.y-anchorY)+"px";
+    box.style.transformOrigin=g.anchorX+"px "+anchorY+"px";
+    box.style.transform="rotate("+(3+clamp(tangent,-26,26)*.3*(1-settle)).toFixed(2)+"deg)";
+    units.forEach((unit,i)=>{
+      const t=smooth(g.thresholds[i],g.thresholds[i]+.045,p);
+      unit.style.opacity=t.toFixed(3);
+      unit.style.visibility=t<=0?"hidden":"visible";
+      unit.style.pointerEvents=t<1?"none":"";
+    });
+  }
+
+  measure(); draw();
+  gsap.to(state,{p:1,ease:"none",onUpdate:draw,
+    scrollTrigger:{trigger:stage,start:"top 92%",endTrigger:badges,end:"top 55%",
+      scrub:.6,invalidateOnRefresh:true,onRefresh:()=>{ measure(); draw(); }}});
+})();
+
+/* Dentist badges: entry pendulum plus a hover swing driven by cursor velocity.
+   Only the card below the silver clip rotates; the strap stays vertical.
+   A still cursor gives no impulse, leaving gives no new impulse. */
+(function(){
+  const units=$$("#badges .badge-unit");
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const states=units.map((unit,i)=>{
+    const swing=$(".badge-swing",unit);
+    const rest=parseFloat(getComputedStyle(unit).getPropertyValue("--tilt"))||0;
+    return {unit,swing,rest,index:i,offset:0,velocity:0,force:0,forceUntil:0,
+      lastX:null,lastT:0,pointerVx:0,pendingAt:0,pendingOffset:0,active:false};
+  });
+  let raf=0,lastFrame=0;
+  const render=s=>{ s.swing.style.transform=`rotate(${(s.rest+s.offset).toFixed(3)}deg)`; };
+  states.forEach(render);
+
+  function ensureTicker(){
+    if(!raf){ lastFrame=performance.now(); raf=requestAnimationFrame(tick); }
+  }
+  function tick(now){
+    raf=0;
+    const frameDt=Math.min(.05,(now-lastFrame)/1000||.016);
+    lastFrame=now;
+    let awake=false;
+    states.forEach(s=>{
+      if(s.pendingAt && now>=s.pendingAt){
+        s.offset=s.pendingOffset; s.velocity=0; s.pendingAt=0; s.active=true;
+      }
+      if(s.pendingAt) awake=true;
+      if(!s.active) return;
+      awake=true;
+      const steps=Math.max(1,Math.ceil(frameDt/.008));
+      const dt=frameDt/steps;
+      for(let n=0;n<steps;n++){
+        const drive=now<s.forceUntil ? s.force : 0;
+        const softCap=Math.sign(s.offset)*Math.max(0,Math.abs(s.offset)-4.8)*80;
+        const accel=(-27*s.offset)-(3.1*s.velocity)+drive-softCap;
+        s.velocity=clamp(s.velocity+(accel*dt),-36,36);
+        s.offset+=s.velocity*dt;
+        if(s.offset>6.3){ s.offset=6.3; s.velocity=Math.min(s.velocity,0); }
+        if(s.offset<-6.3){ s.offset=-6.3; s.velocity=Math.max(s.velocity,0); }
+      }
+      if(now>=s.forceUntil && Math.abs(s.offset)<.012 && Math.abs(s.velocity)<.06){
+        s.offset=0; s.velocity=0; s.active=false;
+      }
+      render(s);
+    });
+    if(awake || states.some(s=>s.active||s.pendingAt)) raf=requestAnimationFrame(tick);
+  }
+  function startEntry(){
+    const now=performance.now();
+    states.forEach(s=>{
+      s.offset=0; s.velocity=0; s.force=0; s.forceUntil=0; s.active=false;
+      s.pendingOffset=s.index%2?7.5:-7.5;
+      s.pendingAt=now+(s.index*120);
+      render(s);
+    });
+    ensureTicker();
+  }
+  function stopEntry(){
+    states.forEach(s=>{
+      s.offset=0; s.velocity=0; s.force=0; s.forceUntil=0;
+      s.pendingAt=0; s.active=false; render(s);
+    });
+  }
+  ScrollTrigger.create({
+    trigger:"#badges",start:"top 50%",end:"bottom 12%",
+    onEnter:startEntry,
+    onEnterBack:startEntry,
+    onLeave:stopEntry,
+    onLeaveBack:stopEntry
+  });
+
+  states.forEach(s=>{
+    const card=$(".badge",s.unit);
+    card.addEventListener("pointerenter",e=>{
+      if(!hoverFine.matches||e.pointerType!=="mouse") return;
+      s.lastX=e.clientX; s.lastT=e.timeStamp; s.pointerVx=0;
+    });
+    card.addEventListener("pointermove",e=>{
+      if(!hoverFine.matches||e.pointerType!=="mouse") return;
+      if(s.lastX===null || e.timeStamp-s.lastT>140){
+        s.lastX=e.clientX; s.lastT=e.timeStamp; s.pointerVx=0; return;
+      }
+      const dt=Math.max(4,e.timeStamp-s.lastT);
+      const dx=e.clientX-s.lastX;
+      s.lastX=e.clientX; s.lastT=e.timeStamp;
+      if(!dx) return;
+      const instantVx=clamp(dx/dt*1000,-1800,1800);
+      s.pointerVx=(s.pointerVx*.58)+(instantVx*.42);
+      /* Saturated drive while the cursor is actually moving, plus a small
+         velocity-weighted impulse. Together they peak around 5-6 degrees
+         for a normal crossing, less for a slow drift, capped for a sweep. */
+      s.force=168*Math.tanh(s.pointerVx/320);
+      s.forceUntil=e.timeStamp+95;
+      const impulse=dx*.065*Math.pow(clamp(Math.abs(s.pointerVx),0,1400)/240,.35);
+      s.velocity=clamp(s.velocity+impulse,-36,36);
+      s.pendingAt=0; s.active=true;
+      ensureTicker();
+    });
+    card.addEventListener("pointerleave",()=>{
+      s.lastX=null; s.pointerVx=0; s.force=0; s.forceUntil=0;
+    });
+  });
+})();
+
+
+/* membership receipts: rise together on entry, replay on return like Results */
+(function(){
+  const cards=$$(".receipt");
+  if(!cards.length) return;
+  const tween=gsap.fromTo(cards,{opacity:0,y:58},
+    {opacity:1,y:0,duration:1.15,ease:"power3.out",stagger:0,paused:true});
+  ScrollTrigger.create({
+    trigger:".receipts",start:"top 84%",end:"bottom 16%",
+    onEnter:()=>tween.restart(),
+    onEnterBack:()=>tween.restart(),
+    onLeave:()=>tween.pause(0),
+    onLeaveBack:()=>tween.pause(0)
+  });
+})();
+
+/* reviews: columns drift in opposite directions */
+gsap.fromTo("#revColA",{y:60},{y:-70,ease:"none",
+  scrollTrigger:{trigger:".reviews",start:"top bottom",end:"bottom top",scrub:.6}});
+gsap.fromTo("#revColB",{y:-70},{y:60,ease:"none",
+  scrollTrigger:{trigger:".reviews",start:"top bottom",end:"bottom top",scrub:.6}});
+
+/* hero photos gentle parallax */
+gsap.to(".hero-photos",{y:-36,ease:"none",
+  scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.6}});
+
+/* footer mascot: entry rotation settling upright, eyes shut then open;
+   the gentle sway and badge spin run in CSS, cursor does nothing */
+(function(){
+  const stage=$("#mascotStage"), entry=$("#toothEntry");
+  if(!stage||!entry) return;
+  let tween=null;
+  function settle(){
+    if(tween) tween.kill();
+    stage.classList.add("eyes-shut");
+    tween=gsap.fromTo(entry,{rotation:-34},{rotation:0,duration:1.7,ease:"elastic.out(1,.55)",
+      onUpdate:function(){ if(this.progress()>.45) stage.classList.remove("eyes-shut"); },
+      onComplete:()=>stage.classList.remove("eyes-shut")});
+  }
+  ScrollTrigger.create({
+    trigger:".cta-box",start:"top 78%",end:"bottom 12%",
+    onEnter:settle,
+    onEnterBack:settle,
+    onLeaveBack:()=>{ if(tween) tween.kill(); gsap.set(entry,{rotation:0}); stage.classList.remove("eyes-shut"); }
+  });
+})();
+
+window.addEventListener("load",()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Odonto Dental Studio, a calm one-page dental clinic website with clear
 prices, gentle visits, membership plans, and an online booking picker.
-Live at https://odonto.vercel.app
+Live at https://odonto-dental.vercel.app
 
 Static site: a single `index.html`. GSAP, ScrollTrigger, SplitText and
 Lenis load from CDN; Manrope and Instrument Serif from Google Fonts.
